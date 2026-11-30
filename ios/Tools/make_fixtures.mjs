@@ -32,7 +32,7 @@ const page = new Function(
   "document", "window", "navigator", "localStorage", "sessionStorage",
   script + `
   return {
-    matcher, headLine, findLink, titleOf, guessGame, looksLikeResult, stripLinks, nameFromUrl, normalizeUrl, mentioned, handleText, today,
+    matcher, headLine, findLink, titleOf, guessGame, looksLikeResult, stripLinks, nameFromUrl, normalizeUrl, mentioned, handleText, today, message,
     DEFAULT_GAMES,
     reset(g, s, opened) { games = g; state = s; lastOpened = opened; },
     hook(h) { add = h.add; addNew = h.addNew; pickGame = h.pickGame; toast = h.toast; },
@@ -153,7 +153,17 @@ const connections = { id: "gconn", name: "Connections", url: "https://www.nytime
 const withNyt = [...DEFAULTS, wordle, connections];
 const renamed = DEFAULTS.map((g) => (g.id === "krillion" ? { ...g, name: "Krill", alias: "Krillion" } : g));
 const T = TEXTS;
-const combined = [T.spotle, T.perceptle].map(page.stripLinks).join("\n\n");
+const searchGame = { id: "gsearch", name: "Bandle", url: "https://www.google.com/search?q=Bandle" };
+const messageOf = (games, results) => {
+  page.reset(clone(games), { date: page.today(), results: clone(results), stale: [] }, null);
+  return page.message();
+};
+const combined = messageOf(DEFAULTS, { spotle: T.spotle, perceptle: T.perceptle });
+const messages = [
+  { name: "starters", games: DEFAULTS, results: { spotle: T.spotle, perceptle: T.perceptle, nytmini: T.mini, songless: T.songless } },
+  { name: "search", games: [...DEFAULTS, searchGame], results: { gsearch: "Bandle #500 🎸", krillion: T.krillion } },
+  { name: "none", games: DEFAULTS, results: {} },
+].map((m) => ({ ...m, message: messageOf(m.games, m.results) }));
 
 const scenarios = [
   ...Object.keys(T).map((name) => ({ name: `starter:${name}`, text: T[name] })),
@@ -177,6 +187,7 @@ const fixture = {
   texts,
   urls,
   matchers,
+  messages,
   scenarios: scenarios.map((s) => ({
     name: s.name,
     games: s.games ?? null,

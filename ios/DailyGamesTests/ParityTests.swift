@@ -31,6 +31,13 @@ struct ParityTests {
             let matches: Bool
         }
 
+        struct Message: Decodable {
+            let name: String
+            let games: [Game]
+            let results: [String: String]
+            let message: String
+        }
+
         struct Scenario: Decodable {
             struct Outcome: Decodable {
                 let kind: String
@@ -55,6 +62,7 @@ struct ParityTests {
         let texts: [Text]
         let urls: [Link]
         let matchers: [Matcher]
+        let messages: [Message]
         let scenarios: [Scenario]
     }
 
@@ -96,6 +104,13 @@ struct ParityTests {
     @Test func matchesNamesTheSame() {
         for m in fixture.matchers {
             #expect(Matching.matcher(m.name).test(m.text) == m.matches, Comment(rawValue: "\(m.name) in \(m.text)"))
+        }
+    }
+
+    @Test func writesTheSameMessage() throws {
+        for m in fixture.messages {
+            let store = try Self.store(games: m.games, results: m.results)
+            #expect(store.message == m.message, Comment(rawValue: m.name))
         }
     }
 

@@ -40,11 +40,11 @@ struct StoreTests {
         #expect(store.add(last, "\(last.name) #2 ✅").message == "Updated \(last.name) · all done!")
     }
 
-    @Test func messageFollowsListOrderWithoutLinks() throws {
+    @Test func messageFollowsListOrderAndLinksEachGame() throws {
         let (store, _) = try freshStore()
         _ = store.handle(spotle)
         _ = store.handle(perceptle)
-        #expect(store.message == "Perceptle #42 - A (87)\n\nSpotle #800🎧\n\n⬜⬜⬜🟩")
+        #expect(store.message == "Perceptle #42 - A (87)\nPerceptle: https://perceptle.com\n\nSpotle #800🎧\n\n⬜⬜⬜🟩\nSpotle: https://spotle.io")
     }
 
     @Test func newGameCanBeChangedBack() throws {

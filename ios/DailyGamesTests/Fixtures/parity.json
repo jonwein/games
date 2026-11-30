@@ -833,6 +833,135 @@
       "matches": true
     }
   ],
+  "messages": [
+    {
+      "name": "starters",
+      "games": [
+        {
+          "id": "perceptle",
+          "name": "Perceptle",
+          "url": "https://perceptle.com"
+        },
+        {
+          "id": "dailytens",
+          "name": "Daily Tens",
+          "url": "https://dailytens.com"
+        },
+        {
+          "id": "songless",
+          "name": "Songless",
+          "url": "https://lessgames.com/songless"
+        },
+        {
+          "id": "spotle",
+          "name": "Spotle",
+          "url": "https://spotle.io"
+        },
+        {
+          "id": "krillion",
+          "name": "Krillion",
+          "url": "https://krillion.io"
+        },
+        {
+          "id": "nytmini",
+          "name": "NYT Mini",
+          "alias": "Mini",
+          "url": "https://www.nytimes.com/crosswords/game/mini"
+        }
+      ],
+      "results": {
+        "spotle": "Spotle #800🎧\n\n⬜⬜⬜🟩\n\nspotle.io",
+        "perceptle": "Perceptle #42 - A (87)\nhttps://perceptle.com",
+        "nytmini": "I solved the 11/27/2026 New York Times Mini Crossword in 0:42!\nhttps://www.nytimes.com/badges/games/mini.html?d=2026-11-27&t=42&c=abc&smid=url-share",
+        "songless": "Songless #312\n🟥🟥🟩⬜⬜⬜\nhttps://lessgames.com/songless/312"
+      },
+      "message": "Perceptle #42 - A (87)\nPerceptle: https://perceptle.com\n\nSongless #312\n🟥🟥🟩⬜⬜⬜\nSongless: https://lessgames.com/songless\n\nSpotle #800🎧\n\n⬜⬜⬜🟩\nSpotle: https://spotle.io\n\nI solved the 11/27/2026 New York Times Mini Crossword in 0:42!\nNYT Mini: https://www.nytimes.com/crosswords/game/mini"
+    },
+    {
+      "name": "search",
+      "games": [
+        {
+          "id": "perceptle",
+          "name": "Perceptle",
+          "url": "https://perceptle.com"
+        },
+        {
+          "id": "dailytens",
+          "name": "Daily Tens",
+          "url": "https://dailytens.com"
+        },
+        {
+          "id": "songless",
+          "name": "Songless",
+          "url": "https://lessgames.com/songless"
+        },
+        {
+          "id": "spotle",
+          "name": "Spotle",
+          "url": "https://spotle.io"
+        },
+        {
+          "id": "krillion",
+          "name": "Krillion",
+          "url": "https://krillion.io"
+        },
+        {
+          "id": "nytmini",
+          "name": "NYT Mini",
+          "alias": "Mini",
+          "url": "https://www.nytimes.com/crosswords/game/mini"
+        },
+        {
+          "id": "gsearch",
+          "name": "Bandle",
+          "url": "https://www.google.com/search?q=Bandle"
+        }
+      ],
+      "results": {
+        "gsearch": "Bandle #500 🎸",
+        "krillion": "Krillion #95 🦐 4/6\nkrillion.io"
+      },
+      "message": "Krillion #95 🦐 4/6\nKrillion: https://krillion.io\n\nBandle #500 🎸"
+    },
+    {
+      "name": "none",
+      "games": [
+        {
+          "id": "perceptle",
+          "name": "Perceptle",
+          "url": "https://perceptle.com"
+        },
+        {
+          "id": "dailytens",
+          "name": "Daily Tens",
+          "url": "https://dailytens.com"
+        },
+        {
+          "id": "songless",
+          "name": "Songless",
+          "url": "https://lessgames.com/songless"
+        },
+        {
+          "id": "spotle",
+          "name": "Spotle",
+          "url": "https://spotle.io"
+        },
+        {
+          "id": "krillion",
+          "name": "Krillion",
+          "url": "https://krillion.io"
+        },
+        {
+          "id": "nytmini",
+          "name": "NYT Mini",
+          "alias": "Mini",
+          "url": "https://www.nytimes.com/crosswords/game/mini"
+        }
+      ],
+      "results": {},
+      "message": ""
+    }
+  ],
   "scenarios": [
     {
       "name": "starter:wordle",
@@ -2831,7 +2960,7 @@
       },
       "stale": [],
       "lastOpened": null,
-      "text": "Spotle #800🎧\n\n⬜⬜⬜🟩\n\nPerceptle #42 - A (87)",
+      "text": "Perceptle #42 - A (87)\nPerceptle: https://perceptle.com\n\nSpotle #800🎧\n\n⬜⬜⬜🟩\nSpotle: https://spotle.io",
       "outcome": {
         "kind": "toast",
         "message": "That's your combined message. Tap Share in the game first."

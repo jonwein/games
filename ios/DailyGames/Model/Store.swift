@@ -117,9 +117,16 @@ final class Store {
     var doneCount: Int { games.filter { day.results[$0.id] != nil }.count }
     var allDone: Bool { !games.isEmpty && doneCount == games.count }
 
-    /// Everything played today, in list order, as one message.
+    /// Everything played today, in list order, as one message: each result without its links, then the game's
+    /// name and link. stripLinks drops that "Name: link" line, so the message pasted back in still reads as the
+    /// combined message.
     var message: String {
-        games.compactMap { day.results[$0.id] }.map(Matching.stripLinks).joined(separator: "\n\n")
+        games.compactMap { game in
+            day.results[game.id].map { result in
+                let text = Matching.stripLinks(result)
+                return Matching.isSearch(game.url) ? text : "\(text)\n\(game.name): \(game.url)"
+            }
+        }.joined(separator: "\n\n")
     }
 
     func clearResult(_ game: Game) {
