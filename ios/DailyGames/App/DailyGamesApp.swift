@@ -31,6 +31,8 @@ struct DailyGamesApp: App {
                let day = try? JSONEncoder().encode(Day(date: Store.dateString(Date()), results: results)) {
                 defaults.set(day, forKey: Store.dayKey)
             }
+            // And who Send goes to, as [Friend].
+            if let json = env["DAILYGAMES_TEST_FRIENDS"] { defaults.set(Data(json.utf8), forKey: Store.friendsKey) }
             // And past days, as [PastDay].
             if let json = env["DAILYGAMES_TEST_PAST"] { defaults.set(Data(json.utf8), forKey: Store.historyKey) }
             // And a streak of this many days, through yesterday.

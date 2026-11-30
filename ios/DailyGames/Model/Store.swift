@@ -70,6 +70,8 @@ final class Store {
     private(set) var streak: Streak
     /// Days gone by, newest first.
     private(set) var history: [PastDay]
+    /// Who Send addresses the message to. Empty means picking where to send it each time.
+    private(set) var friends: [Friend]
     /// The game last opened from the list. A result that doesn't say which game it's from probably came from it.
     var lastOpened: String?
 
@@ -80,6 +82,7 @@ final class Store {
     static let dayKey = "dailygames:v1"
     static let streakKey = "dailygames:streak:v1"
     static let historyKey = "dailygames:history:v1"
+    static let friendsKey = "dailygames:friends:v1"
 
     init(defaults: UserDefaults = .standard, clock: @escaping () -> Date = Date.init) {
         self.defaults = defaults
@@ -91,6 +94,7 @@ final class Store {
         day = savedDay.map { $0.date == today ? $0 : $0.rolledOver(to: today) } ?? Day(date: today)
         streak = (defaults.data(forKey: Self.streakKey)).flatMap { try? JSONDecoder().decode(Streak.self, from: $0) } ?? Streak()
         history = (defaults.data(forKey: Self.historyKey)).flatMap { try? JSONDecoder().decode([PastDay].self, from: $0) } ?? []
+        friends = (defaults.data(forKey: Self.friendsKey)).flatMap { try? JSONDecoder().decode([Friend].self, from: $0) } ?? []
         if let savedDay, savedDay.date != today { archive(savedDay) }
     }
 
@@ -357,5 +361,21 @@ final class Store {
     func addSuggestion(_ game: Game) {
         games.append(game)
         saveGames()
+    }
+
+    // MARK: Sending
+
+    func addFriends(_ new: [Friend]) {
+        for friend in new where !friends.contains(where: { $0.sameAddress(as: friend) }) { friends.append(friend) }
+        saveFriends()
+    }
+
+    func removeFriends(at offsets: IndexSet) {
+        friends.remove(atOffsets: offsets)
+        saveFriends()
+    }
+
+    private func saveFriends() {
+        if let data = try? JSONEncoder().encode(friends) { defaults.set(data, forKey: Self.friendsKey) }
     }
 }
