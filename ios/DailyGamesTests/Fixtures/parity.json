@@ -873,9 +873,10 @@
         "spotle": "Spotle #800🎧\n\n⬜⬜⬜🟩\n\nspotle.io",
         "perceptle": "Perceptle #42 - A (87)\nhttps://perceptle.com",
         "nytmini": "I solved the 11/27/2026 New York Times Mini Crossword in 0:42!\nhttps://www.nytimes.com/badges/games/mini.html?d=2026-11-27&t=42&c=abc&smid=url-share",
-        "songless": "Songless #312\n🟥🟥🟩⬜⬜⬜\nhttps://lessgames.com/songless/312"
+        "songless": "Songless #312\n🟥🟥🟩⬜⬜⬜\nhttps://lessgames.com/songless/312",
+        "dailytens": "DailyTens #120 🔟 7/10\nhttps://dailytens.com"
       },
-      "message": "Perceptle #42 - A (87)\nperceptle.com\n\nSongless #312\n🟥🟥🟩⬜⬜⬜\nlessgames.com/songless\n\nSpotle #800🎧\n\n⬜⬜⬜🟩\nspotle.io\n\nI solved the 11/27/2026 New York Times Mini Crossword in 0:42!\nnytimes.com/crosswords/game/mini"
+      "message": "Perceptle #42 - A (87)\nPerceptle.com\n\nDailyTens #120 🔟 7/10\nDailyTens.com\n\nSongless #312\n🟥🟥🟩⬜⬜⬜\nlessgames.com/songless\n\nSpotle #800🎧\n\n⬜⬜⬜🟩\nSpotle.io\n\nI solved the 11/27/2026 New York Times Mini Crossword in 0:42!\nnytimes.com/crosswords/game/mini"
     },
     {
       "name": "search",
@@ -921,7 +922,7 @@
         "gsearch": "Bandle #500 🎸",
         "krillion": "Krillion #95 🦐 4/6\nkrillion.io"
       },
-      "message": "Krillion #95 🦐 4/6\nkrillion.io\n\nBandle #500 🎸"
+      "message": "Krillion #95 🦐 4/6\nKrillion.io\n\nBandle #500 🎸"
     },
     {
       "name": "added",
@@ -935,13 +936,19 @@
           "id": "gmap",
           "name": "MapTap",
           "url": "https://maptap.gg"
+        },
+        {
+          "id": "gsub",
+          "name": "Pokédoku!",
+          "url": "https://play.pokedoku.com:8443/daily/"
         }
       ],
       "results": {
         "gtradle": "#Tradle #900 4/6",
-        "gmap": "November 27\n93🏆 67🙂 87🎓 88🎉 91👑\nFinal score: 871"
+        "gmap": "November 27\n93🏆 67🙂 87🎓 88🎉 91👑\nFinal score: 871",
+        "gsub": "Pokedoku 7/9"
       },
-      "message": "#Tradle #900 4/6\noec.world/en/tradle\n\nNovember 27\n93🏆 67🙂 87🎓 88🎉 91👑\nFinal score: 871\nmaptap.gg"
+      "message": "#Tradle #900 4/6\noec.world/en/tradle\n\nNovember 27\n93🏆 67🙂 87🎓 88🎉 91👑\nFinal score: 871\nMapTap.gg\n\nPokedoku 7/9\nplay.pokedoku.com:8443/daily"
     },
     {
       "name": "none",
@@ -2980,7 +2987,7 @@
       },
       "stale": [],
       "lastOpened": null,
-      "text": "Perceptle #42 - A (87)\nperceptle.com\n\nSpotle #800🎧\n\n⬜⬜⬜🟩\nspotle.io",
+      "text": "Perceptle #42 - A (87)\nPerceptle.com\n\nSpotle #800🎧\n\n⬜⬜⬜🟩\nSpotle.io",
       "outcome": {
         "kind": "toast",
         "message": "That's your combined message. Tap Share in the game first."
