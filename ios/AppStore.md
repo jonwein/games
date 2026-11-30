@@ -1,0 +1,89 @@
+# App Store listing
+
+What to enter in App Store Connect (appstoreconnect.apple.com → Apps → + → New App). Character limits are in
+brackets. The home screen name stays "Daily Games" whatever the store name ends up being.
+
+## New app
+
+- **Platform:** iOS
+- **Name** [30]: Daily Games
+  - If it's taken: Daily Games: Share Scores, or Daily Game Scores
+- **Primary language:** English (U.S.)
+- **Bundle ID:** com.jonwein.dailygames
+- **SKU:** dailygames
+
+## App information
+
+- **Subtitle** [30]: All your daily games, one text
+- **Category:** Utilities. Secondary: Entertainment.
+- **Content rights:** No, it doesn't contain, show, or access third-party content. (It opens game websites like a browser does.)
+- **Age rating:** answer None or No to everything except **Unrestricted Web Access: Yes**. You can add any link as a game, so the app can open any website. Apple gives that its highest age rating. Saying No risks a rejection.
+- **Privacy Policy URL:** https://jonwein.com/games/privacy.html
+
+## App privacy
+
+- **Data collection:** No, we do not collect data from this app. This shows as "Data Not Collected".
+
+## Pricing
+
+- Free, all countries.
+
+## Version 1.0
+
+**Promotional text** [170]:
+
+> Every daily game you play, in one list. Play them, then send all your results to your friends in a single message.
+
+**Description** [4000]:
+
+> Play your daily games, then send all your results to the group chat in one message.
+>
+> If you and your friends trade scores from a handful of daily puzzle, word, and music games, Daily Games keeps them in one place:
+>
+> • Tap a game to play it. When you tap Share at the end, your result lands in your list on its own.
+> • Played somewhere else? Copy the result and tap Paste. Daily Games works out which game it's from.
+> • When you're done, tap Send to share every result as one message, each with a link to its game.
+>
+> Add any daily game by its link, put your list in any order, and rename games however you like. A fresh list starts every day.
+>
+> No accounts, no ads, no tracking. Your games and results stay on your phone.
+>
+> Daily Games isn't affiliated with any of the games it opens.
+
+**Keywords** [100, commas, no spaces after them]:
+
+> puzzle,scores,results,share,group chat,friends,trivia,word,music,crossword,streak,tracker,combine
+
+Leave out other games' names: Apple rejects keywords that are someone else's trademark.
+
+- **Support URL:** https://github.com/jonwein/games/issues
+- **Marketing URL** (optional): https://jonwein.com/games/
+- **Copyright:** 2026 [your name]
+
+**Screenshots:** iPhone 6.9" display, 1320 × 2868, 3 to 10 of them. Apple scales these down for smaller iPhones.
+
+## App Review
+
+- **Sign-in required:** No
+- **Contact information:** your name, phone, and email
+- **Notes:**
+
+> Daily Games helps people who play several daily web games share all of their results in one message.
+>
+> To try it:
+> 1. Tap a game in the list, for example Perceptle. It opens in the app's browser.
+> 2. Play it, then tap the game's own Share button. The browser closes and the result appears in the list.
+>    Shortcut: copy a result such as "Spotle #800 ⬜⬜🟩" and tap Paste.
+> 3. Tap Send to share all of today's results as one message.
+> 4. Tap Edit to add a game by its link, or to reorder or remove games.
+>
+> Games that have their own app installed open in that app, as their links do from Safari.
+>
+> The app opens each game's public website like a browser and only reads the text a game shares or copies. It isn't affiliated with any of the games. No account is needed.
+
+## Uploading the build
+
+In Xcode: open `ios/DailyGames.xcodeproj`, choose Any iOS Device, then Product → Archive → Distribute App → App
+Store Connect → Upload. Raise `CURRENT_PROJECT_VERSION` in `project.yml` for each new upload, and
+`MARKETING_VERSION` for each new release. Once the build has processed, pick it under the version and tap Add for
+Review.

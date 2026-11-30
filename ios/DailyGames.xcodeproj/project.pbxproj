@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		0E4BFA8EE1313E354F210F6D /* Sheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D8649FE00DFA3C348C4EDD9 /* Sheets.swift */; };
 		1BA9F1D88CE0E43E34A100EB /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF64C5625FD0AF7164EFA100 /* Store.swift */; };
+		24E344DD88D338809A0ED418 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7E0C20FF7F74CE1B54BA609F /* PrivacyInfo.xcprivacy */; };
 		2623738F75433B8D14E36D61 /* GameBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 927D540A982995BC09C9CE32 /* GameBrowser.swift */; };
 		30A145BA171E0A1989734268 /* Touch.js in Resources */ = {isa = PBXBuildFile; fileRef = A18EAFEBADE8405D300C2B57 /* Touch.js */; };
 		4F634C8D9C866433080575B7 /* StoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB2434754B5C892C027A4ABE /* StoreTests.swift */; };
@@ -58,6 +59,7 @@
 		3D8649FE00DFA3C348C4EDD9 /* Sheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sheets.swift; sourceTree = "<group>"; };
 		62F2AACA4DC0BDFB8168321D /* DailyGamesUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DailyGamesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		643C11E6282C4DDB5B19E2F1 /* parity.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = parity.json; sourceTree = "<group>"; };
+		7E0C20FF7F74CE1B54BA609F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		8CF340B022301C58FC31EE7C /* DailyGamesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyGamesApp.swift; sourceTree = "<group>"; };
 		927D540A982995BC09C9CE32 /* GameBrowser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameBrowser.swift; sourceTree = "<group>"; };
 		9E0977E6B39E8423324EF4B2 /* DailyGamesTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DailyGamesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -95,6 +97,7 @@
 			children = (
 				02B66FF530493D4FE73C1004 /* Assets.xcassets */,
 				190F8E567FA875C6915C7E2A /* Capture.js */,
+				7E0C20FF7F74CE1B54BA609F /* PrivacyInfo.xcprivacy */,
 				A18EAFEBADE8405D300C2B57 /* Touch.js */,
 			);
 			path = Resources;
@@ -283,6 +286,7 @@
 			files = (
 				D3D7C7DDAF74CBB2DB74FF52 /* Assets.xcassets in Resources */,
 				BF6E9E4C24C1DFB1445AEA48 /* Capture.js in Resources */,
+				24E344DD88D338809A0ED418 /* PrivacyInfo.xcprivacy in Resources */,
 				30A145BA171E0A1989734268 /* Touch.js in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
