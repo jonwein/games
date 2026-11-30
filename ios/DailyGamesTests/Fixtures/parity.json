@@ -934,13 +934,8 @@
         },
         {
           "id": "gmap",
-          "name": "Maptap",
+          "name": "MapTap",
           "url": "https://maptap.gg"
-        },
-        {
-          "id": "gapp",
-          "name": "Some Game",
-          "url": "http://somegame.app/play/"
         },
         {
           "id": "gsub",
@@ -951,10 +946,9 @@
       "results": {
         "gtradle": "#Tradle #900 4/6",
         "gmap": "November 27\n93🏆 67🙂 87🎓 88🎉 91👑\nFinal score: 871",
-        "gsub": "Pokedoku 7/9",
-        "gapp": "Some Game 3/5"
+        "gsub": "Pokedoku 7/9"
       },
-      "message": "#Tradle #900 4/6\nhttp://oec.world/en/tradle\n\nNovember 27\n93🏆 67🙂 87🎓 88🎉 91👑\nFinal score: 871\nhttps://Maptap.gg\n\nSome Game 3/5\nhttp://SomeGame.app/play\n\nPokedoku 7/9\nhttps://play.pokedoku.com:8443/daily"
+      "message": "#Tradle #900 4/6\noec.world/en/tradle\n\nNovember 27\n93🏆 67🙂 87🎓 88🎉 91👑\nFinal score: 871\nMapTap.gg\n\nPokedoku 7/9\nplay.pokedoku.com:8443/daily"
     },
     {
       "name": "none",

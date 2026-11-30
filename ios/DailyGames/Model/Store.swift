@@ -129,10 +129,7 @@ final class Store {
     }
 
     private static let scheme = Pattern("^https?://(?:www\\.)?", ignoreCase: true)
-    private static let http = Pattern("^http:", ignoreCase: true)
     private static let notInAddress = Pattern("[^A-Za-z0-9-]")
-    /// Endings Messages turns into a link on their own ("spotle.io"). Others, like "maptap.gg", need https://.
-    private static let linkedEndings = Set(JS.split("com net org edu gov io co me ai xyz us uk ca de fr tv fm ly to info biz online site club gl be nl au in eu cc so es it jp ch se no dk fi pl at nz ie ru br mx cz gr pt ro hu kr cn tw hk sg za ar cl la is st tech", " "))
 
     /// The game's address written the way Spotle writes "Spotle.io": short, and in the game's own capitals where
     /// the address is its name ("DailyTens.com"). It reads as the name, and Messages turns it into a link.
@@ -141,12 +138,10 @@ final class Store {
         if link.hasSuffix("/") { link.removeLast() }
         let name = notInAddress.replaceAll(game.name, with: "")
         let slash = link.firstIndex(of: "/") ?? link.endIndex
-        let labels = JS.split(String(link[..<slash]), ".")
-        let short = labels.map { label in
+        let host = JS.split(String(link[..<slash]), ".").map { label in
             !name.isEmpty && label.lowercased() == name.lowercased() ? name : label
-        }.joined(separator: ".") + link[slash...]
-        if linkedEndings.contains(labels[labels.count - 1].lowercased()) { return short }
-        return (http.test(game.url) ? "http://" : "https://") + short
+        }
+        return host.joined(separator: ".") + link[slash...]
     }
 
     func clearResult(_ game: Game) {
