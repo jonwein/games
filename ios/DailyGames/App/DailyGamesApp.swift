@@ -31,6 +31,11 @@ struct DailyGamesApp: App {
                let day = try? JSONEncoder().encode(Day(date: Store.dateString(Date()), results: results)) {
                 defaults.set(day, forKey: Store.dayKey)
             }
+            // And a streak of this many days, through yesterday.
+            if let days = env["DAILYGAMES_TEST_STREAK"].flatMap(Int.init),
+               let streak = try? JSONEncoder().encode(Streak(count: days, last: Days.before(Days.string(Date())))) {
+                defaults.set(streak, forKey: Store.streakKey)
+            }
             return Store(defaults: defaults)
         }
         #endif

@@ -11,13 +11,15 @@
 	<array/>
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
-		<!-- The game list and today's results are saved in the app's own UserDefaults. -->
+		<!-- The game list and today's results are saved in the app's own UserDefaults (CA92.1), and today's
+		     progress in the App Group it shares with its widget (1C8F.1). -->
 		<dict>
 			<key>NSPrivacyAccessedAPIType</key>
 			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
 				<string>CA92.1</string>
+				<string>1C8F.1</string>
 			</array>
 		</dict>
 	</array>

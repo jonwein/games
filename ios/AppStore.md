@@ -44,6 +44,8 @@ brackets. The home screen name stays "Daily Games" whatever the store name ends 
 > • Played somewhere else? Copy the result and tap Paste. Daily Games works out which game it's from.
 > • When you're done, tap Send to share every result as one message.
 >
+> Finish every game to keep your streak going. A home screen widget shows what's left today, and an optional reminder nudges you in the evening if you still have games to play.
+>
 > Add any daily game by its link, put your list in any order, and rename games however you like. A fresh list starts every day.
 >
 > No accounts, no ads, no tracking. Your games and results stay on your phone.

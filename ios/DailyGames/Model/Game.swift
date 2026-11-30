@@ -30,6 +30,12 @@ struct GameEntry: Codable, Hashable {
     var alias: String?
 }
 
+/// Days in a row with every game done, the last of them `last`.
+struct Streak: Codable, Equatable {
+    var count = 0
+    var last: String?
+}
+
 /// Today's results, by game ID.
 struct Day: Codable, Equatable {
     /// "2026-11-27", in local time.

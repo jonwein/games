@@ -22,6 +22,14 @@ targets:
     platform: iOS
     sources:
       - path: DailyGames
+    dependencies:
+      - target: DailyGamesWidget
+    # Shares today's progress with the widget.
+    entitlements:
+      path: DailyGames/DailyGames.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.jonwein.dailygames
     info:
       path: DailyGames/Info.plist
       properties:
@@ -52,6 +60,34 @@ targets:
         - DailyGamesTests
         - DailyGamesUITests
       gatherCoverageData: false
+
+  DailyGamesWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: DailyGamesWidget
+      # Today's progress, as the app saves it.
+      - path: DailyGames/Model/Progress.swift
+    info:
+      path: DailyGamesWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Daily Games
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: DailyGamesWidget/DailyGamesWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.jonwein.dailygames
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jonwein.dailygames.widget
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        ENABLE_PREVIEWS: YES
 
   DailyGamesTests:
     type: bundle.unit-test

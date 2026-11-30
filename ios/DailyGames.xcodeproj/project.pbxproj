@@ -12,24 +12,39 @@
 		24E344DD88D338809A0ED418 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7E0C20FF7F74CE1B54BA609F /* PrivacyInfo.xcprivacy */; };
 		2623738F75433B8D14E36D61 /* GameBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 927D540A982995BC09C9CE32 /* GameBrowser.swift */; };
 		30A145BA171E0A1989734268 /* Touch.js in Resources */ = {isa = PBXBuildFile; fileRef = A18EAFEBADE8405D300C2B57 /* Touch.js */; };
+		38B47F36F26FA4267B9B56A8 /* Sync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 621CFD214A1F48E121E93156 /* Sync.swift */; };
 		4F634C8D9C866433080575B7 /* StoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB2434754B5C892C027A4ABE /* StoreTests.swift */; };
+		59B4F3DB38E0D967BE2E5DD5 /* DailyGamesWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 48DD8D17B13B10D95A80F7EA /* DailyGamesWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		640B0041A8246C9F33BCC264 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A0A6632B1574244DC997F89 /* Theme.swift */; };
 		6549313370FE9C40977ED747 /* PlayFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E026E9F11ABFA57ED733C9CD /* PlayFlowTests.swift */; };
 		68B833E390718AD50842688A /* parity.json in Resources */ = {isa = PBXBuildFile; fileRef = 643C11E6282C4DDB5B19E2F1 /* parity.json */; };
+		70433E476000B00DBE19CEF8 /* Reminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AFB3898782FEA3D5F991576 /* Reminder.swift */; };
+		7248B78689AF06A83A3B9176 /* DailyGamesWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF56EBDC630C20B0F88E9173 /* DailyGamesWidget.swift */; };
 		7E44EF64648456C3178FB58C /* DailyGamesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF340B022301C58FC31EE7C /* DailyGamesApp.swift */; };
 		9A7414BA59C18B4531734E5E /* JS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DD922EA9197D323A2FE204B /* JS.swift */; };
 		9A7D43D3022756FA33CBFFB4 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29573D5F9DB2BD59501CCAAD /* ContentView.swift */; };
 		A3BD0F496045CEB874D27E0C /* Matching.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5680DF58312DE33A308F950 /* Matching.swift */; };
 		A44932920E48FA0F1A9151B6 /* ParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD2B8FCBB0AB51AC482C89E3 /* ParityTests.swift */; };
+		ABE7B6F06961563CAB9239CF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9AA3F2E55966B0B16B49341A /* PrivacyInfo.xcprivacy */; };
 		BF6E9E4C24C1DFB1445AEA48 /* Capture.js in Resources */ = {isa = PBXBuildFile; fileRef = 190F8E567FA875C6915C7E2A /* Capture.js */; };
 		CA618BB6E39E3D84581BA022 /* PasteControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = D63248D24CB9694070E294BC /* PasteControl.swift */; };
 		CC068F304046733401250F66 /* TouchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DFD82C578F16E14FEB8C187 /* TouchTests.swift */; };
 		CD2532C77A4AB90A0B0AAE50 /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B9B71A82F461BF33280A35 /* Game.swift */; };
 		D3D7C7DDAF74CBB2DB74FF52 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 02B66FF530493D4FE73C1004 /* Assets.xcassets */; };
+		D57FD831F9B6B012EAA3E71D /* Progress.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1DCFBB803ADE8FEC890705E /* Progress.swift */; };
+		F5EBE7D766BBBC3F20B7A631 /* ProgressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72E0DFA61D21F59FD70397C5 /* ProgressTests.swift */; };
 		FEC071A2627B4959479E3F2A /* CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31ACC369D22C6323A00C95AB /* CaptureTests.swift */; };
+		FFE375792A442F6BEBED6FBE /* Progress.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1DCFBB803ADE8FEC890705E /* Progress.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		85089603A01E9E67CE2FF3A3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9AE2A5E26835C1ABAC01DDC6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DABD4362D58ACF111229494D;
+			remoteInfo = DailyGamesWidget;
+		};
 		A40529C14EF5E8429CEEC595 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 9AE2A5E26835C1ABAC01DDC6 /* Project object */;
@@ -46,8 +61,23 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		38A5E2ADC0C5DF044E0A8B80 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				59B4F3DB38E0D967BE2E5DD5 /* DailyGamesWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		02B66FF530493D4FE73C1004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		08FE9127978CABABEDF1962F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		0DD922EA9197D323A2FE204B /* JS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JS.swift; sourceTree = "<group>"; };
 		190F8E567FA875C6915C7E2A /* Capture.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Capture.js; sourceTree = "<group>"; };
 		19B9B71A82F461BF33280A35 /* Game.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
@@ -55,21 +85,30 @@
 		2DFD82C578F16E14FEB8C187 /* TouchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchTests.swift; sourceTree = "<group>"; };
 		31ACC369D22C6323A00C95AB /* CaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureTests.swift; sourceTree = "<group>"; };
 		349D6E2886B48E86866DCF54 /* DailyGames.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DailyGames.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		367F0B97D8B46EB6E4287353 /* DailyGamesWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DailyGamesWidget.entitlements; sourceTree = "<group>"; };
 		3A0A6632B1574244DC997F89 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		3D8649FE00DFA3C348C4EDD9 /* Sheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sheets.swift; sourceTree = "<group>"; };
+		48DD8D17B13B10D95A80F7EA /* DailyGamesWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = DailyGamesWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5B0866292C0A4D0A4F051050 /* DailyGames.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DailyGames.entitlements; sourceTree = "<group>"; };
+		621CFD214A1F48E121E93156 /* Sync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sync.swift; sourceTree = "<group>"; };
 		62F2AACA4DC0BDFB8168321D /* DailyGamesUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DailyGamesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		643C11E6282C4DDB5B19E2F1 /* parity.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = parity.json; sourceTree = "<group>"; };
+		72E0DFA61D21F59FD70397C5 /* ProgressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressTests.swift; sourceTree = "<group>"; };
 		7E0C20FF7F74CE1B54BA609F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		8CF340B022301C58FC31EE7C /* DailyGamesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyGamesApp.swift; sourceTree = "<group>"; };
 		927D540A982995BC09C9CE32 /* GameBrowser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameBrowser.swift; sourceTree = "<group>"; };
+		9AA3F2E55966B0B16B49341A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		9AFB3898782FEA3D5F991576 /* Reminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminder.swift; sourceTree = "<group>"; };
 		9E0977E6B39E8423324EF4B2 /* DailyGamesTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DailyGamesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A18EAFEBADE8405D300C2B57 /* Touch.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Touch.js; sourceTree = "<group>"; };
 		B503A284FA3FC154EC45C12B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		BD2B8FCBB0AB51AC482C89E3 /* ParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParityTests.swift; sourceTree = "<group>"; };
+		C1DCFBB803ADE8FEC890705E /* Progress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Progress.swift; sourceTree = "<group>"; };
 		D5680DF58312DE33A308F950 /* Matching.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Matching.swift; sourceTree = "<group>"; };
 		D63248D24CB9694070E294BC /* PasteControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteControl.swift; sourceTree = "<group>"; };
 		E026E9F11ABFA57ED733C9CD /* PlayFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayFlowTests.swift; sourceTree = "<group>"; };
 		FB2434754B5C892C027A4ABE /* StoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreTests.swift; sourceTree = "<group>"; };
+		FF56EBDC630C20B0F88E9173 /* DailyGamesWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyGamesWidget.swift; sourceTree = "<group>"; };
 		FF64C5625FD0AF7164EFA100 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -88,6 +127,7 @@
 				349D6E2886B48E86866DCF54 /* DailyGames.app */,
 				9E0977E6B39E8423324EF4B2 /* DailyGamesTests.xctest */,
 				62F2AACA4DC0BDFB8168321D /* DailyGamesUITests.xctest */,
+				48DD8D17B13B10D95A80F7EA /* DailyGamesWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -106,6 +146,7 @@
 		71B15CF1E307B559D438DAC0 /* DailyGames */ = {
 			isa = PBXGroup;
 			children = (
+				5B0866292C0A4D0A4F051050 /* DailyGames.entitlements */,
 				B503A284FA3FC154EC45C12B /* Info.plist */,
 				8A8050C9065FD6985052C672 /* App */,
 				87569AD296935622CEDAA522 /* Model */,
@@ -120,6 +161,7 @@
 			children = (
 				31ACC369D22C6323A00C95AB /* CaptureTests.swift */,
 				BD2B8FCBB0AB51AC482C89E3 /* ParityTests.swift */,
+				72E0DFA61D21F59FD70397C5 /* ProgressTests.swift */,
 				FB2434754B5C892C027A4ABE /* StoreTests.swift */,
 				2DFD82C578F16E14FEB8C187 /* TouchTests.swift */,
 				90D3F022426D7F46965A1D98 /* Fixtures */,
@@ -133,6 +175,7 @@
 				71B15CF1E307B559D438DAC0 /* DailyGames */,
 				76A0D9BEC81B2D1EF792D9D7 /* DailyGamesTests */,
 				27BE2385B0C687D2E783FA88 /* DailyGamesUITests */,
+				A7415F110BF5A5742C93074C /* DailyGamesWidget */,
 				45714CF526E56C0ABFDE6068 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -143,6 +186,8 @@
 				19B9B71A82F461BF33280A35 /* Game.swift */,
 				0DD922EA9197D323A2FE204B /* JS.swift */,
 				D5680DF58312DE33A308F950 /* Matching.swift */,
+				C1DCFBB803ADE8FEC890705E /* Progress.swift */,
+				9AFB3898782FEA3D5F991576 /* Reminder.swift */,
 				FF64C5625FD0AF7164EFA100 /* Store.swift */,
 			);
 			path = Model;
@@ -152,6 +197,7 @@
 			isa = PBXGroup;
 			children = (
 				8CF340B022301C58FC31EE7C /* DailyGamesApp.swift */,
+				621CFD214A1F48E121E93156 /* Sync.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -174,6 +220,17 @@
 				3A0A6632B1574244DC997F89 /* Theme.swift */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		A7415F110BF5A5742C93074C /* DailyGamesWidget */ = {
+			isa = PBXGroup;
+			children = (
+				367F0B97D8B46EB6E4287353 /* DailyGamesWidget.entitlements */,
+				FF56EBDC630C20B0F88E9173 /* DailyGamesWidget.swift */,
+				08FE9127978CABABEDF1962F /* Info.plist */,
+				9AA3F2E55966B0B16B49341A /* PrivacyInfo.xcprivacy */,
+			);
+			path = DailyGamesWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -222,10 +279,12 @@
 			buildPhases = (
 				1EF4C4AC4208411B36CF39EF /* Sources */,
 				333B949071CC940253B57BD3 /* Resources */,
+				38A5E2ADC0C5DF044E0A8B80 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				D0F0F968406FAB25289BE1F5 /* PBXTargetDependency */,
 			);
 			name = DailyGames;
 			packageProductDependencies = (
@@ -233,6 +292,24 @@
 			productName = DailyGames;
 			productReference = 349D6E2886B48E86866DCF54 /* DailyGames.app */;
 			productType = "com.apple.product-type.application";
+		};
+		DABD4362D58ACF111229494D /* DailyGamesWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 366FE02371E1F48AABA76C79 /* Build configuration list for PBXNativeTarget "DailyGamesWidget" */;
+			buildPhases = (
+				2EA1903D5365484D28F786CB /* Sources */,
+				AC7FEF4A2FD222EEB6D75980 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DailyGamesWidget;
+			packageProductDependencies = (
+			);
+			productName = DailyGamesWidget;
+			productReference = 48DD8D17B13B10D95A80F7EA /* DailyGamesWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -256,6 +333,10 @@
 						DevelopmentTeam = 9S7P8G455A;
 						ProvisioningStyle = Automatic;
 					};
+					DABD4362D58ACF111229494D = {
+						DevelopmentTeam = 9S7P8G455A;
+						ProvisioningStyle = Automatic;
+					};
 				};
 			};
 			buildConfigurationList = A7840986541995B192593732 /* Build configuration list for PBXProject "DailyGames" */;
@@ -273,6 +354,7 @@
 			projectRoot = "";
 			targets = (
 				C04A6342A3A00757AD1D73A7 /* DailyGames */,
+				DABD4362D58ACF111229494D /* DailyGamesWidget */,
 				7FE9B852025C81ED775B0CB2 /* DailyGamesTests */,
 				04C592479BE262952C2752D9 /* DailyGamesUITests */,
 			);
@@ -299,6 +381,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AC7FEF4A2FD222EEB6D75980 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ABE7B6F06961563CAB9239CF /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -313,9 +403,21 @@
 				9A7414BA59C18B4531734E5E /* JS.swift in Sources */,
 				A3BD0F496045CEB874D27E0C /* Matching.swift in Sources */,
 				CA618BB6E39E3D84581BA022 /* PasteControl.swift in Sources */,
+				D57FD831F9B6B012EAA3E71D /* Progress.swift in Sources */,
+				70433E476000B00DBE19CEF8 /* Reminder.swift in Sources */,
 				0E4BFA8EE1313E354F210F6D /* Sheets.swift in Sources */,
 				1BA9F1D88CE0E43E34A100EB /* Store.swift in Sources */,
+				38B47F36F26FA4267B9B56A8 /* Sync.swift in Sources */,
 				640B0041A8246C9F33BCC264 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2EA1903D5365484D28F786CB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7248B78689AF06A83A3B9176 /* DailyGamesWidget.swift in Sources */,
+				FFE375792A442F6BEBED6FBE /* Progress.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -333,6 +435,7 @@
 			files = (
 				FEC071A2627B4959479E3F2A /* CaptureTests.swift in Sources */,
 				A44932920E48FA0F1A9151B6 /* ParityTests.swift in Sources */,
+				F5EBE7D766BBBC3F20B7A631 /* ProgressTests.swift in Sources */,
 				4F634C8D9C866433080575B7 /* StoreTests.swift in Sources */,
 				CC068F304046733401250F66 /* TouchTests.swift in Sources */,
 			);
@@ -350,6 +453,11 @@
 			isa = PBXTargetDependency;
 			target = C04A6342A3A00757AD1D73A7 /* DailyGames */;
 			targetProxy = FDEF74AF69B36656975F07CE /* PBXContainerItemProxy */;
+		};
+		D0F0F968406FAB25289BE1F5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DABD4362D58ACF111229494D /* DailyGamesWidget */;
+			targetProxy = 85089603A01E9E67CE2FF3A3 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -393,6 +501,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = DailyGames/DailyGames.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = DailyGames/Info.plist;
@@ -408,11 +517,31 @@
 			};
 			name = Release;
 		};
+		82CA1A5BC3E60AB87848A088 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = DailyGamesWidget/DailyGamesWidget.entitlements;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = DailyGamesWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jonwein.dailygames.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
 		A956A0094F6D1F14CADE6DCB /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = DailyGames/DailyGames.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = DailyGames/Info.plist;
@@ -591,6 +720,25 @@
 			};
 			name = Debug;
 		};
+		F5AB0DA701DFF2711C6F0294 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = DailyGamesWidget/DailyGamesWidget.entitlements;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = DailyGamesWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jonwein.dailygames.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -599,6 +747,15 @@
 			buildConfigurations = (
 				A956A0094F6D1F14CADE6DCB /* Debug */,
 				2E81059AB4E21B9909321A5B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		366FE02371E1F48AABA76C79 /* Build configuration list for PBXNativeTarget "DailyGamesWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				82CA1A5BC3E60AB87848A088 /* Debug */,
+				F5AB0DA701DFF2711C6F0294 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

@@ -64,6 +64,8 @@ struct EditError: Equatable {
 final class Store {
     private(set) var games: [Game]
     private(set) var day: Day
+    /// Days in a row with every game done.
+    private(set) var streak: Streak
     /// The game last opened from the list. A result that doesn't say which game it's from probably came from it.
     var lastOpened: String?
 
@@ -72,6 +74,7 @@ final class Store {
 
     static let gamesKey = "dailygames:games:v1"
     static let dayKey = "dailygames:v1"
+    static let streakKey = "dailygames:streak:v1"
 
     init(defaults: UserDefaults = .standard, clock: @escaping () -> Date = Date.init) {
         self.defaults = defaults
@@ -84,24 +87,32 @@ final class Store {
         } else {
             day = Day(date: today)
         }
+        streak = (defaults.data(forKey: Self.streakKey)).flatMap { try? JSONDecoder().decode(Streak.self, from: $0) } ?? Streak()
     }
 
     // MARK: Saving
 
     private func saveGames() {
         if let data = try? JSONEncoder().encode(games) { defaults.set(data, forKey: Self.gamesKey) }
+        updateStreak()
     }
 
     private func saveDay() {
         if let data = try? JSONEncoder().encode(day) { defaults.set(data, forKey: Self.dayKey) }
+        updateStreak()
+    }
+
+    /// Count today toward the streak once every game is done.
+    private func updateStreak() {
+        guard allDone, streak.last != day.date else { return }
+        streak.count = streak.last == Days.before(day.date) ? streak.count + 1 : 1
+        streak.last = day.date
+        if let data = try? JSONEncoder().encode(streak) { defaults.set(data, forKey: Self.streakKey) }
     }
 
     // MARK: Today
 
-    static func dateString(_ date: Date) -> String {
-        let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
-        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
-    }
+    static func dateString(_ date: Date) -> String { Days.string(date) }
 
     var now: Date { clock() }
 
@@ -116,6 +127,19 @@ final class Store {
     func result(for game: Game) -> String? { day.results[game.id] }
     var doneCount: Int { games.filter { day.results[$0.id] != nil }.count }
     var allDone: Bool { !games.isEmpty && doneCount == games.count }
+
+    /// Today's progress and the streak, for the widget and the reminders.
+    var progress: Progress {
+        Progress(
+            date: day.date,
+            games: games.map { Progress.Entry(name: $0.name, done: day.results[$0.id] != nil) },
+            streak: streak.count,
+            streakDate: streak.last
+        )
+    }
+
+    /// The streak as it stands today. It ends once a whole day goes by without finishing.
+    var currentStreak: Int { progress.on(day.date).streak }
 
     /// Everything played today, in list order, as each game shared it. Links lose their "https://", so Messages
     /// doesn't turn them into big previews.
@@ -189,7 +213,9 @@ final class Store {
         day.results[game.id] = text
         saveDay()
         let left = games.count - doneCount
-        return Toast(message: "\(replaced ? "Updated" : "Added") \(game.name)" + (left > 0 ? " · \(left) to go" : " · all done!"), success: true)
+        let streak = currentStreak
+        let done = streak > 1 ? " · all done! \(streak) days in a row 🔥" : " · all done!"
+        return Toast(message: "\(replaced ? "Updated" : "Added") \(game.name)" + (left > 0 ? " · \(left) to go" : done), success: true)
     }
 
     /// Put a result's game at the end of the list, with the result. Change takes it back off and asks instead.

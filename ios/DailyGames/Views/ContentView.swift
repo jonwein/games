@@ -6,6 +6,11 @@ import UIKit
 struct ContentView: View {
     @Environment(Store.self) private var store
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @AppStorage(Sync.reminderOnKey) private var reminderOn = false
+    @AppStorage(Sync.reminderTimeKey) private var reminderMinutes = Sync.defaultReminderTime
+    /// Notifications are turned off for the app in Settings.
+    @State private var notificationsOff = false
 
     @State private var editMode = EditMode.inactive
     @State private var playing: Game?
@@ -30,6 +35,7 @@ struct ContentView: View {
                 if isEditing {
                     addSection
                     suggestionsSection
+                    reminderSection
                 }
             }
             .listStyle(.insetGrouped)
@@ -88,11 +94,16 @@ struct ContentView: View {
             if phase == .active {
                 store.checkDay()
                 cameBack()
+                // Today's reminder depends on the time too.
+                Sync.update(store.progress)
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
             store.checkDay()
         }
+        .onChange(of: store.progress, initial: true) { _, progress in Sync.update(progress) }
+        .onChange(of: reminderOn) { Sync.update(store.progress) }
+        .onChange(of: reminderMinutes) { Sync.update(store.progress) }
         #if DEBUG
         .task {
             // Tests can open a game, or Edit, on launch.
@@ -124,10 +135,23 @@ struct ContentView: View {
                     .listRowBackground(Color.surface)
             }
         } header: {
-            Text(store.now.formatted(.dateTime.weekday(.wide).month(.wide).day()))
-                .font(.subheadline)
-                .foregroundStyle(Color.muted)
-                .textCase(nil)
+            // Stacked at the largest text sizes, where side by side breaks up the words.
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+            layout {
+                Text(store.now.formatted(.dateTime.weekday(.wide).month(.wide).day()))
+                    .foregroundStyle(Color.muted)
+                if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
+                if store.currentStreak > 1 {
+                    Label("\(store.currentStreak)-day streak", systemImage: "flame.fill")
+                        .fontWeight(.semibold)
+                        .foregroundStyle(Color.accentColor)
+                        .accessibilityLabel("\(store.currentStreak) days in a row with every game played")
+                }
+            }
+            .font(.subheadline)
+            .textCase(nil)
         } footer: {
             Text(isEditing
                 ? "Tap a game to change its name or link. Results go into the message in this order. Your list is saved on this phone only."
@@ -149,7 +173,7 @@ struct ContentView: View {
                     Text(result.map { JS.split($0, "\n")[0] } ?? "Not played yet")
                         .font(.subheadline)
                         .foregroundStyle(Color.muted)
-                        .lineLimit(1)
+                        .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
                 }
                 Spacer(minLength: 8)
                 if result == nil {
@@ -244,15 +268,56 @@ struct ContentView: View {
         }
     }
 
+    private var reminderSection: some View {
+        Section {
+            Toggle("Daily reminder", isOn: Binding(get: { reminderOn }, set: setReminder))
+            if reminderOn {
+                DatePicker("Time", selection: reminderTime, displayedComponents: .hourAndMinute)
+            }
+        } footer: {
+            Text(notificationsOff
+                ? "Notifications are off for Daily Games. Turn them on in Settings, then try again."
+                : "A nudge at this time on days you still have games to play.")
+                .foregroundStyle(Color.muted)
+        }
+        .listRowBackground(Color.surface)
+    }
+
+    private func setReminder(_ on: Bool) {
+        guard on else {
+            reminderOn = false
+            return
+        }
+        Task {
+            let allowed = await Sync.allowNotifications()
+            notificationsOff = !allowed
+            withAnimation { reminderOn = allowed }
+        }
+    }
+
+    private var reminderTime: Binding<Date> {
+        Binding {
+            Calendar.current.date(bySettingHour: reminderMinutes / 60, minute: reminderMinutes % 60, second: 0, of: Date()) ?? Date()
+        } set: { date in
+            let c = Calendar.current.dateComponents([.hour, .minute], from: date)
+            reminderMinutes = (c.hour ?? 20) * 60 + (c.minute ?? 0)
+        }
+    }
+
     // MARK: The bottom bar
 
+    /// Side by side, or stacked at the largest text sizes so Paste has room to show its label. The system Paste
+    /// button draws nothing when its label doesn't fit.
     private var bottomBar: some View {
-        HStack(spacing: 10) {
+        let stacked = typeSize.isAccessibilitySize
+        let layout = stacked ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+        let height: CGFloat = stacked ? 88 : 52
+        return layout {
             PasteControl(prominent: !store.allDone) { text in
                 apply(store.handle(text))
             }
             .id(store.allDone)
-            .frame(maxWidth: .infinity, minHeight: 52, maxHeight: 52)
+            .frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
             .phaseAnimator([1.0, 1.04, 1.0, 1.04, 1.0], trigger: nudges) { content, scale in
                 content.scaleEffect(scale)
             } animation: { _ in .easeInOut(duration: 0.22) }
