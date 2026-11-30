@@ -30,6 +30,25 @@ struct GameEntry: Codable, Hashable {
     var alias: String?
 }
 
+/// A day gone by, kept for History and stats.
+struct PastDay: Codable, Equatable, Identifiable, Hashable {
+    /// "2026-11-29"
+    var date: String
+    /// In list order, as the list was that day.
+    var results: [PastResult]
+    /// How many games were on the list.
+    var total: Int
+
+    var id: String { date }
+    var message: String { Store.messageText(results.map(\.text)) }
+}
+
+struct PastResult: Codable, Equatable, Hashable {
+    var gameID: String
+    var name: String
+    var text: String
+}
+
 /// Days in a row with every game done, the last of them `last`.
 struct Streak: Codable, Equatable {
     var count = 0

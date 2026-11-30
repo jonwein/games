@@ -11,6 +11,7 @@
 		1BA9F1D88CE0E43E34A100EB /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF64C5625FD0AF7164EFA100 /* Store.swift */; };
 		24E344DD88D338809A0ED418 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7E0C20FF7F74CE1B54BA609F /* PrivacyInfo.xcprivacy */; };
 		2623738F75433B8D14E36D61 /* GameBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 927D540A982995BC09C9CE32 /* GameBrowser.swift */; };
+		2E5A9E0EA9759D7099295C48 /* Confetti.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4841CD7837494D492D1119E9 /* Confetti.swift */; };
 		30A145BA171E0A1989734268 /* Touch.js in Resources */ = {isa = PBXBuildFile; fileRef = A18EAFEBADE8405D300C2B57 /* Touch.js */; };
 		38B47F36F26FA4267B9B56A8 /* Sync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 621CFD214A1F48E121E93156 /* Sync.swift */; };
 		4F634C8D9C866433080575B7 /* StoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB2434754B5C892C027A4ABE /* StoreTests.swift */; };
@@ -20,13 +21,16 @@
 		68B833E390718AD50842688A /* parity.json in Resources */ = {isa = PBXBuildFile; fileRef = 643C11E6282C4DDB5B19E2F1 /* parity.json */; };
 		70433E476000B00DBE19CEF8 /* Reminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AFB3898782FEA3D5F991576 /* Reminder.swift */; };
 		7248B78689AF06A83A3B9176 /* DailyGamesWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF56EBDC630C20B0F88E9173 /* DailyGamesWidget.swift */; };
+		73DCE12C6A7526D2BD0D786F /* Stats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F6C5E20B69631BA3FB5422C /* Stats.swift */; };
 		7E44EF64648456C3178FB58C /* DailyGamesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF340B022301C58FC31EE7C /* DailyGamesApp.swift */; };
+		9799AB584476E36E93FE3F97 /* HistoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63B1715B9B82DB24EFFAC743 /* HistoryTests.swift */; };
 		9A7414BA59C18B4531734E5E /* JS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DD922EA9197D323A2FE204B /* JS.swift */; };
 		9A7D43D3022756FA33CBFFB4 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29573D5F9DB2BD59501CCAAD /* ContentView.swift */; };
 		A3BD0F496045CEB874D27E0C /* Matching.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5680DF58312DE33A308F950 /* Matching.swift */; };
 		A44932920E48FA0F1A9151B6 /* ParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD2B8FCBB0AB51AC482C89E3 /* ParityTests.swift */; };
 		ABE7B6F06961563CAB9239CF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9AA3F2E55966B0B16B49341A /* PrivacyInfo.xcprivacy */; };
 		BF6E9E4C24C1DFB1445AEA48 /* Capture.js in Resources */ = {isa = PBXBuildFile; fileRef = 190F8E567FA875C6915C7E2A /* Capture.js */; };
+		C4D44458E27D69D39845DC49 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7E4D9EBA96D79323356DD10 /* HistoryView.swift */; };
 		CA618BB6E39E3D84581BA022 /* PasteControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = D63248D24CB9694070E294BC /* PasteControl.swift */; };
 		CC068F304046733401250F66 /* TouchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DFD82C578F16E14FEB8C187 /* TouchTests.swift */; };
 		CD2532C77A4AB90A0B0AAE50 /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B9B71A82F461BF33280A35 /* Game.swift */; };
@@ -88,11 +92,14 @@
 		367F0B97D8B46EB6E4287353 /* DailyGamesWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DailyGamesWidget.entitlements; sourceTree = "<group>"; };
 		3A0A6632B1574244DC997F89 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		3D8649FE00DFA3C348C4EDD9 /* Sheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sheets.swift; sourceTree = "<group>"; };
+		4841CD7837494D492D1119E9 /* Confetti.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Confetti.swift; sourceTree = "<group>"; };
 		48DD8D17B13B10D95A80F7EA /* DailyGamesWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = DailyGamesWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		5B0866292C0A4D0A4F051050 /* DailyGames.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DailyGames.entitlements; sourceTree = "<group>"; };
 		621CFD214A1F48E121E93156 /* Sync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sync.swift; sourceTree = "<group>"; };
 		62F2AACA4DC0BDFB8168321D /* DailyGamesUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DailyGamesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		63B1715B9B82DB24EFFAC743 /* HistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryTests.swift; sourceTree = "<group>"; };
 		643C11E6282C4DDB5B19E2F1 /* parity.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = parity.json; sourceTree = "<group>"; };
+		6F6C5E20B69631BA3FB5422C /* Stats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stats.swift; sourceTree = "<group>"; };
 		72E0DFA61D21F59FD70397C5 /* ProgressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressTests.swift; sourceTree = "<group>"; };
 		7E0C20FF7F74CE1B54BA609F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		8CF340B022301C58FC31EE7C /* DailyGamesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyGamesApp.swift; sourceTree = "<group>"; };
@@ -101,6 +108,7 @@
 		9AFB3898782FEA3D5F991576 /* Reminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminder.swift; sourceTree = "<group>"; };
 		9E0977E6B39E8423324EF4B2 /* DailyGamesTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DailyGamesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A18EAFEBADE8405D300C2B57 /* Touch.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Touch.js; sourceTree = "<group>"; };
+		A7E4D9EBA96D79323356DD10 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 		B503A284FA3FC154EC45C12B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		BD2B8FCBB0AB51AC482C89E3 /* ParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParityTests.swift; sourceTree = "<group>"; };
 		C1DCFBB803ADE8FEC890705E /* Progress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Progress.swift; sourceTree = "<group>"; };
@@ -160,6 +168,7 @@
 			isa = PBXGroup;
 			children = (
 				31ACC369D22C6323A00C95AB /* CaptureTests.swift */,
+				63B1715B9B82DB24EFFAC743 /* HistoryTests.swift */,
 				BD2B8FCBB0AB51AC482C89E3 /* ParityTests.swift */,
 				72E0DFA61D21F59FD70397C5 /* ProgressTests.swift */,
 				FB2434754B5C892C027A4ABE /* StoreTests.swift */,
@@ -188,6 +197,7 @@
 				D5680DF58312DE33A308F950 /* Matching.swift */,
 				C1DCFBB803ADE8FEC890705E /* Progress.swift */,
 				9AFB3898782FEA3D5F991576 /* Reminder.swift */,
+				6F6C5E20B69631BA3FB5422C /* Stats.swift */,
 				FF64C5625FD0AF7164EFA100 /* Store.swift */,
 			);
 			path = Model;
@@ -213,8 +223,10 @@
 		A70ABBA3671101D93FEA6B1C /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				4841CD7837494D492D1119E9 /* Confetti.swift */,
 				29573D5F9DB2BD59501CCAAD /* ContentView.swift */,
 				927D540A982995BC09C9CE32 /* GameBrowser.swift */,
+				A7E4D9EBA96D79323356DD10 /* HistoryView.swift */,
 				D63248D24CB9694070E294BC /* PasteControl.swift */,
 				3D8649FE00DFA3C348C4EDD9 /* Sheets.swift */,
 				3A0A6632B1574244DC997F89 /* Theme.swift */,
@@ -396,16 +408,19 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2E5A9E0EA9759D7099295C48 /* Confetti.swift in Sources */,
 				9A7D43D3022756FA33CBFFB4 /* ContentView.swift in Sources */,
 				7E44EF64648456C3178FB58C /* DailyGamesApp.swift in Sources */,
 				CD2532C77A4AB90A0B0AAE50 /* Game.swift in Sources */,
 				2623738F75433B8D14E36D61 /* GameBrowser.swift in Sources */,
+				C4D44458E27D69D39845DC49 /* HistoryView.swift in Sources */,
 				9A7414BA59C18B4531734E5E /* JS.swift in Sources */,
 				A3BD0F496045CEB874D27E0C /* Matching.swift in Sources */,
 				CA618BB6E39E3D84581BA022 /* PasteControl.swift in Sources */,
 				D57FD831F9B6B012EAA3E71D /* Progress.swift in Sources */,
 				70433E476000B00DBE19CEF8 /* Reminder.swift in Sources */,
 				0E4BFA8EE1313E354F210F6D /* Sheets.swift in Sources */,
+				73DCE12C6A7526D2BD0D786F /* Stats.swift in Sources */,
 				1BA9F1D88CE0E43E34A100EB /* Store.swift in Sources */,
 				38B47F36F26FA4267B9B56A8 /* Sync.swift in Sources */,
 				640B0041A8246C9F33BCC264 /* Theme.swift in Sources */,
@@ -434,6 +449,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FEC071A2627B4959479E3F2A /* CaptureTests.swift in Sources */,
+				9799AB584476E36E93FE3F97 /* HistoryTests.swift in Sources */,
 				A44932920E48FA0F1A9151B6 /* ParityTests.swift in Sources */,
 				F5EBE7D766BBBC3F20B7A631 /* ProgressTests.swift in Sources */,
 				4F634C8D9C866433080575B7 /* StoreTests.swift in Sources */,

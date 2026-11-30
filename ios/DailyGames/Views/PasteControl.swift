@@ -5,13 +5,15 @@ import UIKit
 /// prompt, since tapping it is the permission. It dims itself when there's no text to paste.
 struct PasteControl: UIViewRepresentable {
     var prominent: Bool
+    /// Just the icon, for small spaces. The control draws nothing when its label doesn't fit.
+    var iconOnly = false
     var onPaste: (String) -> Void
 
     func makeCoordinator() -> Target { Target() }
 
     func makeUIView(context: Context) -> UIPasteControl {
         let config = UIPasteControl.Configuration()
-        config.displayMode = .iconAndLabel
+        config.displayMode = iconOnly ? .iconOnly : .iconAndLabel
         config.cornerStyle = .fixed
         config.cornerRadius = 14
         config.baseBackgroundColor = prominent ? UIColor(named: "AccentColor") : UIColor(light: 0xFFFFFF, dark: 0x222128)

@@ -64,11 +64,16 @@ enum Days {
         return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
     }
 
+    /// The start of the day, or nil for something that isn't a date.
+    static func date(_ day: String, calendar: Calendar = .current) -> Date? {
+        let parts = day.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return nil }
+        return calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
+    }
+
     /// The day before, or "" for something that isn't a date.
     static func before(_ day: String, calendar: Calendar = .current) -> String {
-        let parts = day.split(separator: "-").compactMap { Int($0) }
-        guard parts.count == 3,
-              let date = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])),
+        guard let date = date(day, calendar: calendar),
               let previous = calendar.date(byAdding: .day, value: -1, to: date)
         else { return "" }
         return string(previous, calendar: calendar)

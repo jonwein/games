@@ -194,19 +194,27 @@ struct EditGameSheet: View {
 /// A short message at the bottom of the screen, sometimes with a button.
 struct ToastView: View {
     let toast: Toast
-    let onChange: () -> Void
+    /// Change, for a game just added, or Play for the next game.
+    let onAction: () -> Void
+
+    private var action: String? {
+        if toast.newGame != nil { return "Change" }
+        return toast.next.map { "Play \($0.name) ›" }
+    }
 
     var body: some View {
         HStack(spacing: 12) {
             Text(toast.message)
                 .font(.subheadline)
-                .multilineTextAlignment(toast.newGame == nil ? .center : .leading)
-            if toast.newGame != nil {
-                Button("Change", action: onChange)
+                .multilineTextAlignment(action == nil ? .center : .leading)
+            if let action {
+                Button(action, action: onAction)
                     .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
                     .background(Color.page.opacity(0.22), in: .rect(cornerRadius: 8))
+                    .layoutPriority(1)
             }
         }
         .foregroundStyle(Color.page)

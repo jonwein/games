@@ -7,6 +7,7 @@ struct ContentView: View {
     @Environment(Store.self) private var store
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(Sync.reminderOnKey) private var reminderOn = false
     @AppStorage(Sync.reminderTimeKey) private var reminderMinutes = Sync.defaultReminderTime
     /// Notifications are turned off for the app in Settings.
@@ -25,6 +26,13 @@ struct ContentView: View {
     @State private var successes = 0
     @State private var newLink = ""
     @State private var newName = ""
+    /// History, open on this tab.
+    @State private var history: HistoryView.Tab?
+    /// A game we're back from with something newly copied, likely its result: offer to paste it.
+    @State private var offer: Game?
+    /// The clipboard's change count when a game opened, to tell whether anything was copied since.
+    @State private var clipboardMark = 0
+    @State private var celebrating = false
 
     private var isEditing: Bool { editMode.isEditing }
 
@@ -45,6 +53,14 @@ struct ContentView: View {
             .environment(\.editMode, $editMode)
             .navigationTitle("Daily Games")
             .toolbar {
+                if !isEditing {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button { history = .days } label: {
+                            Image(systemName: "clock.arrow.circlepath")
+                        }
+                        .accessibilityLabel("History")
+                    }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(isEditing ? "Done" : "Edit") {
                         withAnimation { editMode = isEditing ? .inactive : .active }
@@ -54,8 +70,12 @@ struct ContentView: View {
             }
             // Above the bottom bar, since the bar is inset below it.
             .overlay(alignment: .bottom) {
-                if let toast {
-                    ToastView(toast: toast) { change(toast) }
+                if let offer, store.result(for: offer) == nil, !isEditing {
+                    offerCard(offer)
+                        .padding(.bottom, 12)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                } else if let toast {
+                    ToastView(toast: toast) { act(on: toast) }
                         .padding(.bottom, 12)
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
@@ -65,6 +85,21 @@ struct ContentView: View {
             }
         }
         .tint(.accentColor)
+        .overlay {
+            if celebrating {
+                Confetti()
+                    .ignoresSafeArea()
+                    .allowsHitTesting(false)
+                    .task {
+                        try? await Task.sleep(for: .seconds(6))
+                        celebrating = false
+                    }
+            }
+        }
+        .onChange(of: store.allDone) { wasDone, done in
+            if done && !wasDone && !reduceMotion { celebrating = true }
+        }
+        .sheet(item: $history) { HistoryView(tab: $0) }
         .sensoryFeedback(.success, trigger: successes)
         .fullScreenCover(item: $playing, onDismiss: browserClosed) { game in
             GameBrowser(game: game) { caught = $0 }
@@ -87,7 +122,7 @@ struct ContentView: View {
         }
         .task(id: toast?.id) {
             guard let shown = toast else { return }
-            try? await Task.sleep(for: .seconds(shown.newGame == nil ? 2.6 : 6))
+            try? await Task.sleep(for: .seconds(shown.newGame == nil && shown.next == nil ? 2.6 : 6))
             if toast?.id == shown.id { withAnimation { toast = nil } }
         }
         .onChange(of: scenePhase) { _, phase in
@@ -112,6 +147,9 @@ struct ContentView: View {
                 play(game)
             }
             if env["DAILYGAMES_TEST_EDIT"] != nil { editMode = .active }
+            if let text = env["DAILYGAMES_TEST_PASTE"] { apply(store.handle(text)) }
+            if let id = env["DAILYGAMES_TEST_OFFER"] { offer = store.games.first { $0.id == id } }
+            if let show = env["DAILYGAMES_TEST_HISTORY"] { history = show == "games" ? .games : .days }
         }
         #endif
     }
@@ -348,6 +386,8 @@ struct ContentView: View {
     private func play(_ game: Game) {
         store.lastOpened = game.id
         caught = nil
+        offer = nil
+        clipboardMark = UIPasteboard.general.changeCount
         guard let url = URL(string: game.url) else {
             playing = game
             return
@@ -357,22 +397,67 @@ struct ContentView: View {
         }
     }
 
-    /// Back from a game's own app: nudge Paste if its result isn't in yet.
+    /// Back from a game's own app: offer to paste its result, or nudge Paste.
     private func cameBack() {
         guard let id = away else { return }
         away = nil
-        if store.day.results[id] == nil { nudges += 1 }
+        missingResult(id)
     }
 
-    /// Back from a game: add the result it shared, or nudge Paste if there wasn't one.
+    /// Back from a game: add the result it shared, or offer to paste one it copied, or nudge Paste.
     private func browserClosed() {
         store.checkDay()
         if let text = caught {
             caught = nil
             apply(store.handle(text))
-        } else if let id = store.lastOpened, store.day.results[id] == nil {
+        } else if let id = store.lastOpened {
+            missingResult(id)
+        }
+    }
+
+    /// Back from a game without its result. If something's been copied since it opened, that's most likely the
+    /// result, so offer to paste it. Checking doesn't read the clipboard, so iOS doesn't ask about pasting.
+    private func missingResult(_ id: String) {
+        guard let game = store.games.first(where: { $0.id == id }), store.result(for: game) == nil else { return }
+        let pasteboard = UIPasteboard.general
+        if pasteboard.changeCount != clipboardMark && pasteboard.hasStrings {
+            withAnimation(.snappy) { offer = game }
+        } else {
             nudges += 1
         }
+    }
+
+    private func offerCard(_ game: Game) -> some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Copied your \(game.name) result?")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.ink)
+                Text("Paste it to add it.")
+                    .font(.footnote)
+                    .foregroundStyle(Color.muted)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            PasteControl(prominent: true, iconOnly: typeSize.isAccessibilitySize) { text in
+                withAnimation { offer = nil }
+                apply(store.handle(text))
+            }
+            .frame(width: typeSize.isAccessibilitySize ? 52 : 104, height: 44)
+            Button { withAnimation { offer = nil } } label: {
+                Image(systemName: "xmark")
+                    .font(.footnote.weight(.bold))
+                    .foregroundStyle(Color.muted)
+                    .frame(width: 28, height: 44)
+                    .contentShape(.rect)
+            }
+            .accessibilityLabel("Dismiss")
+        }
+        .padding(.leading, 16)
+        .padding(.trailing, 6)
+        .padding(.vertical, 10)
+        .background(Color.surface, in: .rect(cornerRadius: 16, style: .continuous))
+        .shadow(color: .black.opacity(0.14), radius: 14, y: 4)
+        .padding(.horizontal, 16)
     }
 
     private func apply(_ feedback: Feedback) {
@@ -387,10 +472,14 @@ struct ContentView: View {
         if toast.success { successes += 1 }
     }
 
-    private func change(_ toast: Toast) {
-        guard let newGame = toast.newGame else { return }
+    /// Change, for a game just added, or Play for the next game.
+    private func act(on toast: Toast) {
         withAnimation { self.toast = nil }
-        pick = store.undo(newGame)
+        if let newGame = toast.newGame {
+            pick = store.undo(newGame)
+        } else if let next = toast.next {
+            play(next)
+        }
     }
 
     private func addGame() {
