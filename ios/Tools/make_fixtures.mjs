@@ -164,8 +164,8 @@ const messages = [
   { name: "search", games: [...DEFAULTS, searchGame], results: { gsearch: "Bandle #500 🎸", krillion: T.krillion } },
   {
     name: "added",
-    games: [{ id: "gtradle", name: "Tradle", url: "HTTP://WWW.oec.world/en/tradle/" }, { id: "gmap", name: "MapTap", url: "https://maptap.gg" }, { id: "gsub", name: "Pokédoku!", url: "https://play.pokedoku.com:8443/daily/" }],
-    results: { gtradle: "#Tradle #900 4/6", gmap: "November 27\n93🏆 67🙂 87🎓 88🎉 91👑\nFinal score: 871", gsub: "Pokedoku 7/9" },
+    games: [{ id: "gtradle", name: "Tradle", url: "HTTP://WWW.oec.world/en/tradle/" }, { id: "gmap", name: "Maptap", url: "https://maptap.gg" }, { id: "gapp", name: "Some Game", url: "http://somegame.app/play/" }, { id: "gsub", name: "Pokédoku!", url: "https://play.pokedoku.com:8443/daily/" }],
+    results: { gtradle: "#Tradle #900 4/6", gmap: "November 27\n93🏆 67🙂 87🎓 88🎉 91👑\nFinal score: 871", gsub: "Pokedoku 7/9", gapp: "Some Game 3/5" },
   },
   { name: "none", games: DEFAULTS, results: {} },
 ].map((m) => ({ ...m, message: messageOf(m.games, m.results) }));

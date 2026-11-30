@@ -958,15 +958,19 @@
     return cleaned || text;
   }
 
+  // Endings Messages turns into a link on their own ("spotle.io"). Others, like "maptap.gg", need https://.
+  const LINKED_ENDINGS = new Set("com net org edu gov io co me ai xyz us uk ca de fr tv fm ly to info biz online site club gl be nl au in eu cc so es it jp ch se no dk fi pl at nz ie ru br mx cz gr pt ro hu kr cn tw hk sg za ar cl la is st tech".split(" "));
+
   // The game's address written the way Spotle writes "Spotle.io": short, and in the game's own capitals where
   // the address is its name ("DailyTens.com"). It reads as the name, and Messages turns it into a link.
   function shortLink(g) {
     const link = g.url.replace(/^https?:\/\/(?:www\.)?/i, "").replace(/\/$/, "");
     const name = g.name.replace(/[^A-Za-z0-9-]/g, "");
     const slash = link.indexOf("/");
-    const host = slash < 0 ? link : link.slice(0, slash);
+    const labels = (slash < 0 ? link : link.slice(0, slash)).split(".");
     const rest = slash < 0 ? "" : link.slice(slash);
-    return host.split(".").map((l) => (name && l.toLowerCase() === name.toLowerCase() ? name : l)).join(".") + rest;
+    const short = labels.map((l) => (name && l.toLowerCase() === name.toLowerCase() ? name : l)).join(".") + rest;
+    return LINKED_ENDINGS.has(labels[labels.length - 1].toLowerCase()) ? short : (/^http:/i.test(g.url) ? "http://" : "https://") + short;
   }
 
   // Everything played today, in list order: each result without its links, then the game's address. stripLinks
