@@ -958,12 +958,16 @@
     return cleaned || text;
   }
 
-  // Everything played today, in list order: each result without its links, then the game's name and link.
-  // stripLinks drops that "Name: link" line, so the message pasted back in still reads as the combined message.
+  // The game's link as a short "spotle.io", which reads as its name and turns into a link in Messages.
+  const shortLink = (url) => url.replace(/^https?:\/\/(?:www\.)?/i, "").replace(/\/$/, "");
+
+  // Everything played today, in list order: each result without its links, then the game's short link, as
+  // Spotle ends its own. stripLinks drops that line, so the message pasted back in still reads as the combined
+  // message.
   function message() {
     return games.filter((g) => state.results[g.id]).map((g) => {
       const result = stripLinks(state.results[g.id]);
-      return isSearch(g.url) ? result : `${result}\n${g.name}: ${g.url}`;
+      return isSearch(g.url) ? result : `${result}\n${shortLink(g.url)}`;
     }).join("\n\n");
   }
 

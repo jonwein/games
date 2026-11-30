@@ -162,6 +162,11 @@ const combined = messageOf(DEFAULTS, { spotle: T.spotle, perceptle: T.perceptle 
 const messages = [
   { name: "starters", games: DEFAULTS, results: { spotle: T.spotle, perceptle: T.perceptle, nytmini: T.mini, songless: T.songless } },
   { name: "search", games: [...DEFAULTS, searchGame], results: { gsearch: "Bandle #500 🎸", krillion: T.krillion } },
+  {
+    name: "added",
+    games: [{ id: "gtradle", name: "Tradle", url: "HTTP://WWW.oec.world/en/tradle/" }, { id: "gmap", name: "MapTap", url: "https://maptap.gg" }],
+    results: { gtradle: "#Tradle #900 4/6", gmap: "November 27\n93🏆 67🙂 87🎓 88🎉 91👑\nFinal score: 871" },
+  },
   { name: "none", games: DEFAULTS, results: {} },
 ].map((m) => ({ ...m, message: messageOf(m.games, m.results) }));
 

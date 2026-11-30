@@ -4,3 +4,4 @@ xcuserdata/
 .build/
 *.xcresult
 .swiftpm/
+ios/build/

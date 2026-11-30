@@ -118,15 +118,23 @@ final class Store {
     var allDone: Bool { !games.isEmpty && doneCount == games.count }
 
     /// Everything played today, in list order, as one message: each result without its links, then the game's
-    /// name and link. stripLinks drops that "Name: link" line, so the message pasted back in still reads as the
-    /// combined message.
+    /// short link, as Spotle ends its own. stripLinks drops that line, so the message pasted back in still reads
+    /// as the combined message.
     var message: String {
         games.compactMap { game in
             day.results[game.id].map { result in
                 let text = Matching.stripLinks(result)
-                return Matching.isSearch(game.url) ? text : "\(text)\n\(game.name): \(game.url)"
+                return Matching.isSearch(game.url) ? text : "\(text)\n\(Self.shortLink(game.url))"
             }
         }.joined(separator: "\n\n")
+    }
+
+    private static let scheme = Pattern("^https?://(?:www\\.)?", ignoreCase: true)
+
+    /// The game's link as a short "spotle.io", which reads as its name and turns into a link in Messages.
+    static func shortLink(_ url: String) -> String {
+        let link = scheme.replaceAll(url, with: "")
+        return link.hasSuffix("/") ? String(link.dropLast()) : link
     }
 
     func clearResult(_ game: Game) {
