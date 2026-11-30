@@ -21,9 +21,16 @@ struct DailyGamesApp: App {
     private static func makeStore() -> Store {
         #if DEBUG
         // UI tests start from a list of their own, kept apart from the real one.
-        if let json = ProcessInfo.processInfo.environment["DAILYGAMES_TEST_GAMES"], let defaults = UserDefaults(suiteName: "ui-tests") {
+        let env = ProcessInfo.processInfo.environment
+        if let json = env["DAILYGAMES_TEST_GAMES"], let defaults = UserDefaults(suiteName: "ui-tests") {
             defaults.removePersistentDomain(forName: "ui-tests")
             defaults.set(Data(json.utf8), forKey: Store.gamesKey)
+            // And today's results, as {"game id": "result"}, for screenshots.
+            if let json = env["DAILYGAMES_TEST_RESULTS"],
+               let results = try? JSONDecoder().decode([String: String].self, from: Data(json.utf8)),
+               let day = try? JSONEncoder().encode(Day(date: Store.dateString(Date()), results: results)) {
+                defaults.set(day, forKey: Store.dayKey)
+            }
             return Store(defaults: defaults)
         }
         #endif
