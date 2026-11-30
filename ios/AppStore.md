@@ -42,7 +42,7 @@ brackets. The home screen name stays "Daily Games" whatever the store name ends 
 >
 > • Tap a game to play it. When you tap Share at the end, your result lands in your list on its own.
 > • Played somewhere else? Copy the result and tap Paste. Daily Games works out which game it's from.
-> • When you're done, tap Send to share every result as one message, each with a link to its game.
+> • When you're done, tap Send to share every result as one message.
 >
 > Add any daily game by its link, put your list in any order, and rename games however you like. A fresh list starts every day.
 >

@@ -958,24 +958,10 @@
     return cleaned || text;
   }
 
-  // The game's address written the way Spotle writes "Spotle.io": short, and in the game's own capitals where
-  // the address is its name ("DailyTens.com"). It reads as the name, and Messages turns it into a link.
-  function shortLink(g) {
-    const link = g.url.replace(/^https?:\/\/(?:www\.)?/i, "").replace(/\/$/, "");
-    const name = g.name.replace(/[^A-Za-z0-9-]/g, "");
-    const slash = link.indexOf("/");
-    const host = slash < 0 ? link : link.slice(0, slash);
-    const rest = slash < 0 ? "" : link.slice(slash);
-    return host.split(".").map((l) => (name && l.toLowerCase() === name.toLowerCase() ? name : l)).join(".") + rest;
-  }
-
-  // Everything played today, in list order: each result without its links, then the game's address. stripLinks
-  // drops that line, so the message pasted back in still reads as the combined message.
+  // Everything played today, in list order, as each game shared it. Links lose their "https://", so Messages
+  // doesn't turn them into big previews.
   function message() {
-    return games.filter((g) => state.results[g.id]).map((g) => {
-      const result = stripLinks(state.results[g.id]);
-      return isSearch(g.url) ? result : `${result}\n${shortLink(g)}`;
-    }).join("\n\n");
+    return games.map((g) => state.results[g.id]).filter(Boolean).map((r) => r.replace(/\bhttps?:\/\//gi, "")).join("\n\n");
   }
 
   $("#send").addEventListener("click", async () => {

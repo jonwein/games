@@ -13,7 +13,7 @@ The Xcode project is generated from `project.yml` by [XcodeGen](https://github.c
 
 ## How it's put together
 
-- `DailyGames/Model/Matching.swift` is a function-for-function port of the matching in `index.html`: which game a result is from, guessing a new game's name and link, and stripping links for the message. `JS.swift` reproduces the bits of JavaScript regex and URL behavior that logic relies on.
+- `DailyGames/Model/Matching.swift` is a function-for-function port of the matching in `index.html`: which game a result is from, guessing a new game's name and link, and stripping links to compare results. `JS.swift` reproduces the bits of JavaScript regex and URL behavior that logic relies on.
 - `DailyGames/Model/Store.swift` holds the list and today's results, the equivalent of `handleText`, `add`, `addNew` and friends. Everything is saved in UserDefaults on the device, separately from the website's list.
 - Tapping a game opens it the way the website would: in the game's own app if it has one (the NYT's games open in NYT Games, whose Share gives the full result rather than the web page's bare link), with Paste nudged when you come back. Other games open in the in-app browser.
 - `DailyGames/Views/GameBrowser.swift` is the in-app browser. `Resources/Capture.js` runs in every game page before the game's own scripts. It hooks `navigator.share`, `navigator.clipboard` and `document.execCommand("copy")`, and passes what the game shares or copies back to the app. A share that doesn't look like a result (no number or emoji) goes to the normal share sheet.

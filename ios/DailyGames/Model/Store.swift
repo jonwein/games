@@ -117,32 +117,13 @@ final class Store {
     var doneCount: Int { games.filter { day.results[$0.id] != nil }.count }
     var allDone: Bool { !games.isEmpty && doneCount == games.count }
 
-    /// Everything played today, in list order, as one message: each result without its links, then the game's
-    /// address. stripLinks drops that line, so the message pasted back in still reads as the combined message.
+    /// Everything played today, in list order, as each game shared it. Links lose their "https://", so Messages
+    /// doesn't turn them into big previews.
     var message: String {
-        games.compactMap { game in
-            day.results[game.id].map { result in
-                let text = Matching.stripLinks(result)
-                return Matching.isSearch(game.url) ? text : "\(text)\n\(Self.shortLink(game))"
-            }
-        }.joined(separator: "\n\n")
+        games.compactMap { day.results[$0.id] }.map { Self.scheme.replaceAll($0, with: "") }.joined(separator: "\n\n")
     }
 
-    private static let scheme = Pattern("^https?://(?:www\\.)?", ignoreCase: true)
-    private static let notInAddress = Pattern("[^A-Za-z0-9-]")
-
-    /// The game's address written the way Spotle writes "Spotle.io": short, and in the game's own capitals where
-    /// the address is its name ("DailyTens.com"). It reads as the name, and Messages turns it into a link.
-    static func shortLink(_ game: Game) -> String {
-        var link = scheme.replaceAll(game.url, with: "")
-        if link.hasSuffix("/") { link.removeLast() }
-        let name = notInAddress.replaceAll(game.name, with: "")
-        let slash = link.firstIndex(of: "/") ?? link.endIndex
-        let host = JS.split(String(link[..<slash]), ".").map { label in
-            !name.isEmpty && label.lowercased() == name.lowercased() ? name : label
-        }
-        return host.joined(separator: ".") + link[slash...]
-    }
+    private static let scheme = Pattern(JS.wordStart + "https?://", ignoreCase: true)
 
     func clearResult(_ game: Game) {
         day.results[game.id] = nil
