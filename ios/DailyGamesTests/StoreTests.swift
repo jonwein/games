@@ -47,18 +47,6 @@ struct StoreTests {
         #expect(store.message == "Perceptle #42 - A (87)\nperceptle.com\n\nSpotle #800🎧\n\n⬜⬜⬜🟩\n\nspotle.io")
     }
 
-    @Test func friendsToSendTo() throws {
-        let (store, defaults) = try freshStore()
-        #expect(store.friends.isEmpty)
-        store.addFriends([Friend(name: "Alex", address: "(555) 123-4567"), Friend(name: "Sam", address: "Sam@Example.com")])
-        // The same people again, written differently, aren't added twice.
-        store.addFriends([Friend(name: "Alex", address: "555.123.4567"), Friend(name: "Sam", address: "sam@example.com"),
-                          Friend(name: "Jo", address: "+1 555 999 0000")])
-        #expect(store.friends.map(\.name) == ["Alex", "Sam", "Jo"])
-        store.removeFriends(at: [1])
-        #expect(Store(defaults: defaults).friends.map(\.address) == ["(555) 123-4567", "+1 555 999 0000"])
-    }
-
     @Test func newGameCanBeChangedBack() throws {
         let (store, _) = try freshStore()
         let added = try #require(toast(store.handle(zip)))

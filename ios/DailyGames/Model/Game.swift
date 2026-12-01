@@ -30,23 +30,6 @@ struct GameEntry: Codable, Hashable {
     var alias: String?
 }
 
-/// Someone Send addresses the message to.
-struct Friend: Codable, Hashable, Identifiable {
-    var name: String
-    /// A phone number or email address.
-    var address: String
-
-    var id: String { address }
-
-    /// The same phone number however it's written ("(555) 123-4567", "555.123.4567"), or the same email in any case.
-    func sameAddress(as other: Friend) -> Bool {
-        func key(_ s: String) -> String {
-            s.contains("@") ? s.lowercased() : s.filter { $0.isNumber || $0 == "+" }
-        }
-        return key(address) == key(other.address)
-    }
-}
-
 /// A day gone by, kept for History and stats.
 struct PastDay: Codable, Equatable, Identifiable, Hashable {
     /// "2026-11-29"

@@ -43,7 +43,6 @@ struct ContentView: View {
                 if isEditing {
                     addSection
                     suggestionsSection
-                    friendsSection
                     reminderSection
                 }
             }
@@ -307,34 +306,6 @@ struct ContentView: View {
         }
     }
 
-    private var friendsSection: some View {
-        Section {
-            ForEach(store.friends) { friend in
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(friend.name)
-                        .foregroundStyle(Color.ink)
-                    Text(friend.address)
-                        .font(.subheadline)
-                        .foregroundStyle(Color.muted)
-                }
-            }
-            .onDelete { store.removeFriends(at: $0) }
-            Button {
-                Messages.pickFriends { friends in withAnimation { store.addFriends(friends) } }
-            } label: {
-                Label("Add from Contacts", systemImage: "person.crop.circle.badge.plus")
-            }
-        } header: {
-            Text("Send to")
-        } footer: {
-            Text(store.friends.isEmpty
-                ? "Pick the people in your group chat, and Send opens Messages to them with your results filled in. Leave it empty to choose where to send each time."
-                : "Send opens Messages to these people. If they're already in a group chat together, it usually goes there. Touch and hold Send to share another way.")
-                .foregroundStyle(Color.muted)
-        }
-        .listRowBackground(Color.surface)
-    }
-
     private var reminderSection: some View {
         Section {
             Toggle("Daily reminder", isOn: Binding(get: { reminderOn }, set: setReminder))
@@ -390,9 +361,11 @@ struct ContentView: View {
             } animation: { _ in .easeInOut(duration: 0.22) }
             .accessibilityLabel("Paste result")
 
-            sendButton
-                .buttonStyle(BarButtonStyle(prominent: store.allDone))
-                .disabled(store.doneCount == 0)
+            ShareLink(item: store.message) {
+                Text(store.allDone ? "Send all" : "Send \(store.doneCount)/\(store.games.count)")
+            }
+            .buttonStyle(BarButtonStyle(prominent: store.allDone))
+            .disabled(store.doneCount == 0)
         }
         .padding(.horizontal, 16)
         .padding(.top, 12)
@@ -402,26 +375,6 @@ struct ContentView: View {
                 .fill(.bar)
                 .overlay(alignment: .top) { Divider() }
                 .ignoresSafeArea()
-        }
-    }
-
-    /// Straight to Messages when you've picked who to send to, or the share sheet to choose.
-    @ViewBuilder
-    private var sendButton: some View {
-        let label = Text(store.allDone ? "Send all" : "Send \(store.doneCount)/\(store.games.count)")
-        if !store.friends.isEmpty && Messages.canSend {
-            Button {
-                Messages.compose(to: store.friends.map(\.address), body: store.message) { sent in
-                    if sent { show(Toast(message: "Sent", success: true)) }
-                }
-            } label: { label }
-            .contextMenu {
-                ShareLink(item: store.message) {
-                    Label("Share Another Way", systemImage: "square.and.arrow.up")
-                }
-            }
-        } else {
-            ShareLink(item: store.message) { label }
         }
     }
 
