@@ -945,7 +945,8 @@
   }
 
   // Drop links from a result, along with lines left as just a label ("Play Today's Game: https://…" → gone)
-  // and lines that are only a bare link ("lnkd.in/zip"). A domain inside a line ("Spotle.io #800") stays.
+  // and lines that are only a bare link ("lnkd.in/zip"). A domain inside a line ("Spotle.io #800") stays. Blank
+  // lines go too, so in the message only games are a blank line apart.
   function stripLinks(text) {
     const lines = [];
     for (const line of text.split("\n")) {
@@ -954,7 +955,7 @@
       if (rest !== line.replace(/[ \t]+$/, "") && (!rest.trim() || /:$/.test(rest))) continue;
       lines.push(rest);
     }
-    const cleaned = lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    const cleaned = lines.join("\n").replace(/\n{2,}/g, "\n").trim();
     return cleaned || text;
   }
 

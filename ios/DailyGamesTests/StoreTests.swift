@@ -44,7 +44,7 @@ struct StoreTests {
         let (store, _) = try freshStore()
         _ = store.handle(spotle)
         _ = store.handle(perceptle)
-        #expect(store.message == "Perceptle #42 - A (87)\n\nSpotle #800🎧\n\n⬜⬜⬜🟩")
+        #expect(store.message == "Perceptle #42 - A (87)\n\nSpotle #800🎧\n⬜⬜⬜🟩")
     }
 
     @Test func newGameCanBeChangedBack() throws {

@@ -200,10 +200,11 @@ enum Matching {
 
     private static let bareDomainLine = Pattern(#"^(?:[A-Za-z0-9_-]+\.)+[a-z]{2,}(?:/"# + JS.nonSpace + #"*)?\z"#, ignoreCase: true)
     private static let trailingSpace = Pattern("[ \t]+\\z")
-    private static let extraBlankLines = Pattern("\n{3,}")
+    private static let blankLines = Pattern("\n{2,}")
 
     /// Drop links from a result, along with lines left as just a label ("Play Today's Game: https://…" → gone)
-    /// and lines that are only a bare link ("lnkd.in/zip"). A domain inside a line ("Spotle.io #800") stays.
+    /// and lines that are only a bare link ("lnkd.in/zip"). A domain inside a line ("Spotle.io #800") stays. Blank
+    /// lines go too, so in the message only games are a blank line apart.
     static func stripLinks(_ text: String) -> String {
         var lines: [String] = []
         for line in JS.split(text, "\n") {
@@ -212,7 +213,7 @@ enum Matching {
             if rest != trailingSpace.replaceAll(line, with: ""), JS.trim(rest).isEmpty || rest.hasSuffix(":") { continue }
             lines.append(rest)
         }
-        let cleaned = JS.trim(extraBlankLines.replaceAll(lines.joined(separator: "\n"), with: "\n\n"))
+        let cleaned = JS.trim(blankLines.replaceAll(lines.joined(separator: "\n"), with: "\n"))
         return cleaned.isEmpty ? text : cleaned
     }
 }

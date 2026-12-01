@@ -45,7 +45,7 @@
         "url": "https://www.nytimes.com/games/wordle/index.html"
       },
       "looksLikeResult": true,
-      "stripLinks": "Wordle 1,621 4/6\n\n⬛🟨⬛⬛⬛\n⬛⬛🟩🟨⬛\n🟩🟩🟩⬛⬛\n🟩🟩🟩🟩🟩",
+      "stripLinks": "Wordle 1,621 4/6\n⬛🟨⬛⬛⬛\n⬛⬛🟩🟨⬛\n🟩🟩🟩⬛⬛\n🟩🟩🟩🟩🟩",
       "mentioned": []
     },
     {
@@ -144,7 +144,7 @@
         "url": "https://spotle.io/"
       },
       "looksLikeResult": true,
-      "stripLinks": "Spotle #800🎧\n\n⬜⬜⬜🟩",
+      "stripLinks": "Spotle #800🎧\n⬜⬜⬜🟩",
       "mentioned": [
         "spotle"
       ]
@@ -176,7 +176,7 @@
         "url": "https://spotle.io/"
       },
       "looksLikeResult": true,
-      "stripLinks": "Spotle #801🎧\n\n⬜🟩",
+      "stripLinks": "Spotle #801🎧\n⬜🟩",
       "mentioned": [
         "spotle"
       ]
@@ -328,7 +328,7 @@
         "url": "https://wafflegame.net/"
       },
       "looksLikeResult": true,
-      "stripLinks": "#waffle800 4/5\n\n🟩🟩🟩🟩🟩\n🟩⭐️🟩⭐️🟩\n\n🔥 streak: 3",
+      "stripLinks": "#waffle800 4/5\n🟩🟩🟩🟩🟩\n🟩⭐️🟩⭐️🟩\n🔥 streak: 3",
       "mentioned": []
     },
     {
@@ -356,7 +356,7 @@
         "url": "https://contexto.me/"
       },
       "looksLikeResult": true,
-      "stripLinks": "I played contexto.me #500 and got it in 32 guesses.\n\n🟩 3\n🟨 8\n🟥 21",
+      "stripLinks": "I played contexto.me #500 and got it in 32 guesses.\n🟩 3\n🟨 8\n🟥 21",
       "mentioned": []
     },
     {
@@ -426,7 +426,7 @@
         "url": "https://globle-game.com/"
       },
       "looksLikeResult": true,
-      "stripLinks": "🌎 Nov 27, 2026 🌍\n🔥 3 | Avg. Guesses: 7.5\n🟧🟥🟩 = 3\n\n#globle",
+      "stripLinks": "🌎 Nov 27, 2026 🌍\n🔥 3 | Avg. Guesses: 7.5\n🟧🟥🟩 = 3\n#globle",
       "mentioned": []
     },
     {
@@ -510,7 +510,7 @@
         "url": "https://www.google.com/search?q=Nerdlegame%20game"
       },
       "looksLikeResult": true,
-      "stripLinks": "nerdlegame 900 3/6\n\n🟪🟩⬛🟪⬛🟩🟪⬛\n🟩🟩🟩🟩🟩🟩🟩🟩",
+      "stripLinks": "nerdlegame 900 3/6\n🟪🟩⬛🟪⬛🟩🟪⬛\n🟩🟩🟩🟩🟩🟩🟩🟩",
       "mentioned": []
     },
     {
@@ -524,7 +524,7 @@
         "url": "https://www.spotify.com/heardle"
       },
       "looksLikeResult": true,
-      "stripLinks": "#Heardle #500\n\n🔉🟥⬜⬜⬜⬜⬜",
+      "stripLinks": "#Heardle #500\n🔉🟥⬜⬜⬜⬜⬜",
       "mentioned": []
     },
     {
@@ -876,7 +876,7 @@
         "songless": "Songless #312\n🟥🟥🟩⬜⬜⬜\nhttps://lessgames.com/songless/312",
         "dailytens": "DailyTens #120 🔟 7/10\nhttps://dailytens.com"
       },
-      "message": "Perceptle #42 - A (87)\n\nDailyTens #120 🔟 7/10\n\nSongless #312\n🟥🟥🟩⬜⬜⬜\n\nSpotle #800🎧\n\n⬜⬜⬜🟩\n\nI solved the 11/27/2026 New York Times Mini Crossword in 0:42!"
+      "message": "Perceptle #42 - A (87)\n\nDailyTens #120 🔟 7/10\n\nSongless #312\n🟥🟥🟩⬜⬜⬜\n\nSpotle #800🎧\n⬜⬜⬜🟩\n\nI solved the 11/27/2026 New York Times Mini Crossword in 0:42!"
     },
     {
       "name": "search",
@@ -2987,7 +2987,7 @@
       },
       "stale": [],
       "lastOpened": null,
-      "text": "Perceptle #42 - A (87)\n\nSpotle #800🎧\n\n⬜⬜⬜🟩",
+      "text": "Perceptle #42 - A (87)\n\nSpotle #800🎧\n⬜⬜⬜🟩",
       "outcome": {
         "kind": "toast",
         "message": "That's your combined message. Tap Share in the game first."
