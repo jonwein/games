@@ -40,11 +40,11 @@ struct StoreTests {
         #expect(store.add(last, "\(last.name) #2 ✅").message == "Updated \(last.name) · all done!")
     }
 
-    @Test func messageFollowsListOrderWithoutHttps() throws {
+    @Test func messageFollowsListOrderWithoutLinks() throws {
         let (store, _) = try freshStore()
         _ = store.handle(spotle)
         _ = store.handle(perceptle)
-        #expect(store.message == "Perceptle #42 - A (87)\nperceptle.com\n\nSpotle #800🎧\n\n⬜⬜⬜🟩\n\nspotle.io")
+        #expect(store.message == "Perceptle #42 - A (87)\n\nSpotle #800🎧\n\n⬜⬜⬜🟩")
     }
 
     @Test func newGameCanBeChangedBack() throws {
@@ -163,6 +163,14 @@ struct StoreTests {
         let reopened = Store(defaults: defaults)
         #expect(reopened.games == store.games)
         #expect(reopened.day == store.day)
+    }
+
+    @Test func offersTheNextGame() throws {
+        let (store, _) = try freshStore()
+        #expect(store.add(store.games[0], "Perceptle #1").next?.name == "Daily Tens")
+        #expect(store.add(store.games[2], "Songless #1").next?.name == "Daily Tens")
+        for game in store.games.dropLast() { store.add(game, "\(game.name) #1") }
+        #expect(store.add(store.games[5], "Mini 0:31").next == nil)
     }
 
     @Test func clearingAResult() throws {

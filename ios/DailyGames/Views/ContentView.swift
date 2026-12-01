@@ -10,6 +10,9 @@ struct ContentView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(Sync.reminderOnKey) private var reminderOn = false
     @AppStorage(Sync.reminderTimeKey) private var reminderMinutes = Sync.defaultReminderTime
+    /// Don't show how it works when the app opens.
+    @AppStorage("hideInstructions") private var hideInstructions = false
+    @State private var showingInstructions = false
     /// Notifications are turned off for the app in Settings.
     @State private var notificationsOff = false
 
@@ -26,8 +29,6 @@ struct ContentView: View {
     @State private var successes = 0
     @State private var newLink = ""
     @State private var newName = ""
-    /// History, open on this tab.
-    @State private var history: HistoryView.Tab?
     /// A game we're back from with something newly copied, likely its result: offer to paste it.
     @State private var offer: Game?
     /// The clipboard's change count when a game opened, to tell whether anything was copied since.
@@ -53,14 +54,6 @@ struct ContentView: View {
             .environment(\.editMode, $editMode)
             .navigationTitle("Daily Games")
             .toolbar {
-                if !isEditing {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button { history = .days } label: {
-                            Image(systemName: "clock.arrow.circlepath")
-                        }
-                        .accessibilityLabel("History")
-                    }
-                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(isEditing ? "Done" : "Edit") {
                         withAnimation { editMode = isEditing ? .inactive : .active }
@@ -86,6 +79,15 @@ struct ContentView: View {
         }
         .tint(.accentColor)
         .overlay {
+            if showingInstructions {
+                InstructionsView { dontShowAgain in
+                    if dontShowAgain { hideInstructions = true }
+                    withAnimation { showingInstructions = false }
+                }
+                .transition(.opacity)
+            }
+        }
+        .overlay {
             if celebrating {
                 Confetti()
                     .ignoresSafeArea()
@@ -99,7 +101,6 @@ struct ContentView: View {
         .onChange(of: store.allDone) { wasDone, done in
             if done && !wasDone && !reduceMotion { celebrating = true }
         }
-        .sheet(item: $history) { HistoryView(tab: $0) }
         .sensoryFeedback(.success, trigger: successes)
         .fullScreenCover(item: $playing, onDismiss: browserClosed) { game in
             GameBrowser(game: game) { caught = $0 }
@@ -127,18 +128,27 @@ struct ContentView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
-                store.checkDay()
+                store.opened()
                 cameBack()
                 // Today's reminder depends on the time too.
                 Sync.update(store.progress)
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
-            store.checkDay()
+            if scenePhase == .active { store.opened() } else { store.checkDay() }
         }
         .onChange(of: store.progress, initial: true) { _, progress in Sync.update(progress) }
         .onChange(of: reminderOn) { Sync.update(store.progress) }
         .onChange(of: reminderMinutes) { Sync.update(store.progress) }
+        .task {
+            // How it works, each time the app opens, until "Don't show again".
+            var show = !hideInstructions
+            #if DEBUG
+            let env = ProcessInfo.processInfo.environment
+            if env["DAILYGAMES_TEST_GAMES"] != nil { show = env["DAILYGAMES_TEST_INSTRUCTIONS"] != nil }
+            #endif
+            showingInstructions = show
+        }
         #if DEBUG
         .task {
             // Tests can open a game, or Edit, on launch.
@@ -149,7 +159,6 @@ struct ContentView: View {
             if env["DAILYGAMES_TEST_EDIT"] != nil { editMode = .active }
             if let text = env["DAILYGAMES_TEST_PASTE"] { apply(store.handle(text)) }
             if let id = env["DAILYGAMES_TEST_OFFER"] { offer = store.games.first { $0.id == id } }
-            if let show = env["DAILYGAMES_TEST_HISTORY"] { history = show == "games" ? .games : .days }
         }
         #endif
     }
@@ -185,17 +194,17 @@ struct ContentView: View {
                     Label("\(store.currentStreak)-day streak", systemImage: "flame.fill")
                         .fontWeight(.semibold)
                         .foregroundStyle(Color.accentColor)
-                        .accessibilityLabel("\(store.currentStreak) days in a row with every game played")
+                        .accessibilityLabel("Opened \(store.currentStreak) days in a row")
                 }
             }
             .font(.subheadline)
             .textCase(nil)
         } footer: {
-            Text(isEditing
-                ? "Tap a game to change its name or link. Results go into the message in this order. Your list is saved on this phone only."
-                : "Tap a game to play it. When you tap Share at the end, your result lands here. Played it somewhere else? Copy the result and tap Paste.")
-                .foregroundStyle(Color.muted)
-                .padding(.top, 8)
+            if isEditing {
+                Text("Tap a game to change its name or link. Results go into the message in this order. Your list is saved on this phone only.")
+                    .foregroundStyle(Color.muted)
+                    .padding(.top, 8)
+            }
         }
     }
 

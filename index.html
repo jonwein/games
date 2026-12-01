@@ -958,10 +958,9 @@
     return cleaned || text;
   }
 
-  // Everything played today, in list order, as each game shared it. Links lose their "https://", so Messages
-  // doesn't turn them into big previews.
+  // Everything played today, in list order, without links.
   function message() {
-    return games.map((g) => state.results[g.id]).filter(Boolean).map((r) => r.replace(/\bhttps?:\/\//gi, "")).join("\n\n");
+    return games.map((g) => state.results[g.id]).filter(Boolean).map(stripLinks).join("\n\n");
   }
 
   $("#send").addEventListener("click", async () => {

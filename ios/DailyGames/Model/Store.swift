@@ -66,10 +66,8 @@ struct EditError: Equatable {
 final class Store {
     private(set) var games: [Game]
     private(set) var day: Day
-    /// Days in a row with every game done.
+    /// Days in a row the app was opened.
     private(set) var streak: Streak
-    /// Days gone by, newest first.
-    private(set) var history: [PastDay]
     /// The game last opened from the list. A result that doesn't say which game it's from probably came from it.
     var lastOpened: String?
 
@@ -79,7 +77,6 @@ final class Store {
     static let gamesKey = "dailygames:games:v1"
     static let dayKey = "dailygames:v1"
     static let streakKey = "dailygames:streak:v1"
-    static let historyKey = "dailygames:history:v1"
 
     init(defaults: UserDefaults = .standard, clock: @escaping () -> Date = Date.init) {
         self.defaults = defaults
@@ -90,38 +87,16 @@ final class Store {
         let savedDay = defaults.data(forKey: Self.dayKey).flatMap { try? JSONDecoder().decode(Day.self, from: $0) }
         day = savedDay.map { $0.date == today ? $0 : $0.rolledOver(to: today) } ?? Day(date: today)
         streak = (defaults.data(forKey: Self.streakKey)).flatMap { try? JSONDecoder().decode(Streak.self, from: $0) } ?? Streak()
-        history = (defaults.data(forKey: Self.historyKey)).flatMap { try? JSONDecoder().decode([PastDay].self, from: $0) } ?? []
-        if let savedDay, savedDay.date != today { archive(savedDay) }
     }
 
     // MARK: Saving
 
     private func saveGames() {
         if let data = try? JSONEncoder().encode(games) { defaults.set(data, forKey: Self.gamesKey) }
-        updateStreak()
     }
 
     private func saveDay() {
         if let data = try? JSONEncoder().encode(day) { defaults.set(data, forKey: Self.dayKey) }
-        updateStreak()
-    }
-
-    /// Keep a finished day's results for History.
-    private func archive(_ old: Day) {
-        guard !history.contains(where: { $0.date == old.date }) else { return }
-        let results = games.compactMap { g in old.results[g.id].map { PastResult(gameID: g.id, name: g.name, text: $0) } }
-        guard !results.isEmpty else { return }
-        history.append(PastDay(date: old.date, results: results, total: games.count))
-        history.sort { $0.date > $1.date }
-        if let data = try? JSONEncoder().encode(history) { defaults.set(data, forKey: Self.historyKey) }
-    }
-
-    /// Count today toward the streak once every game is done.
-    private func updateStreak() {
-        guard allDone, streak.last != day.date else { return }
-        streak.count = streak.last == Days.before(day.date) ? streak.count + 1 : 1
-        streak.last = day.date
-        if let data = try? JSONEncoder().encode(streak) { defaults.set(data, forKey: Self.streakKey) }
     }
 
     // MARK: Today
@@ -134,10 +109,17 @@ final class Store {
     func checkDay() {
         let today = Self.dateString(clock())
         guard day.date != today else { return }
-        let old = day
         day = day.rolledOver(to: today)
-        archive(old)
         saveDay()
+    }
+
+    /// The app is open: start a new day if it's time, and count today toward the streak.
+    func opened() {
+        checkDay()
+        guard streak.last != day.date else { return }
+        streak.count = streak.last == Days.before(day.date) ? streak.count + 1 : 1
+        streak.last = day.date
+        if let data = try? JSONEncoder().encode(streak) { defaults.set(data, forKey: Self.streakKey) }
     }
 
     func result(for game: Game) -> String? { day.results[game.id] }
@@ -154,25 +136,12 @@ final class Store {
         )
     }
 
-    /// The streak as it stands today. It ends once a whole day goes by without finishing.
+    /// The streak as it stands today. It ends once a whole day goes by without opening the app.
     var currentStreak: Int { progress.on(day.date).streak }
 
-    /// Everything played today, in list order, as each game shared it. Links lose their "https://", so Messages
-    /// doesn't turn them into big previews.
-    var message: String { Self.messageText(games.compactMap { day.results[$0.id] }) }
-
-    /// Results as one message.
-    static func messageText(_ results: [String]) -> String {
-        results.map { scheme.replaceAll($0, with: "") }.joined(separator: "\n\n")
-    }
-
-    private static let scheme = Pattern(JS.wordStart + "https?://", ignoreCase: true)
-
-    /// A game's results over time, today's included.
-    func stats(for game: Game) -> GameStats {
-        var plays = history.compactMap { past in past.results.first { $0.gameID == game.id }.map { (date: past.date, text: $0.text) } }
-        if let today = day.results[game.id] { plays.append((date: day.date, text: today)) }
-        return GameStats(plays, today: day.date)
+    /// Everything played today, in list order, without links.
+    var message: String {
+        games.compactMap { day.results[$0.id] }.map(Matching.stripLinks).joined(separator: "\n\n")
     }
 
     func clearResult(_ game: Game) {
@@ -239,10 +208,8 @@ final class Store {
         day.results[game.id] = text
         saveDay()
         let left = games.count - doneCount
-        let streak = currentStreak
-        let done = streak > 1 ? " · all done! \(streak) days in a row 🔥" : " · all done!"
         return Toast(
-            message: "\(replaced ? "Updated" : "Added") \(game.name)" + (left > 0 ? " · \(left) to go" : done),
+            message: "\(replaced ? "Updated" : "Added") \(game.name)" + (left > 0 ? " · \(left) to go" : " · all done!"),
             success: true,
             next: games.first { day.results[$0.id] == nil }
         )

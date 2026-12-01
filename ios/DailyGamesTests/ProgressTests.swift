@@ -21,50 +21,41 @@ struct ProgressTests {
         return Store(defaults: defaults, clock: { clock.now })
     }
 
-    private func finish(_ store: Store) -> Toast? {
-        var last: Toast?
-        for game in store.games { last = store.add(game, "\(game.name) #1 ✅") }
-        return last
-    }
-
-    @Test func streakCountsDaysInARow() throws {
+    @Test func streakCountsDaysTheAppIsOpened() throws {
         let clock = Clock(date(2026, 11, 29))
         let store = try store(clock)
         #expect(store.currentStreak == 0)
-        #expect(finish(store)?.message.hasSuffix("all done!") == true)
+        store.opened()
         #expect(store.currentStreak == 1)
 
-        clock.now = date(2026, 11, 30)
-        store.checkDay()
+        // Playing doesn't matter, and opening again the same day doesn't count twice.
+        clock.now = date(2026, 11, 30, 8)
         #expect(store.currentStreak == 1, "Still alive until today is over")
-        #expect(finish(store)?.message.hasSuffix("all done! 2 days in a row 🔥") == true)
-        #expect(store.currentStreak == 2)
-
-        // Updating a result after finishing doesn't count the day twice.
-        store.add(store.games[0], "Again")
+        store.opened()
+        store.opened()
         #expect(store.currentStreak == 2)
 
         // Missing a day ends it.
         clock.now = date(2026, 12, 2)
         store.checkDay()
         #expect(store.currentStreak == 0)
-        _ = finish(store)
+        store.opened()
         #expect(store.currentStreak == 1)
     }
 
     @Test func streakIsSaved() throws {
         let defaults = try #require(UserDefaults(suiteName: "test-\(UUID().uuidString)"))
         let clock = Clock(date(2026, 11, 30))
-        _ = finish(Store(defaults: defaults, clock: { clock.now }))
+        Store(defaults: defaults, clock: { clock.now }).opened()
         #expect(Store(defaults: defaults, clock: { clock.now }).currentStreak == 1)
     }
 
-    @Test func removingTheLastUnplayedGameFinishesTheDay() throws {
+    @Test func finishingSaysAllDone() throws {
         let store = try store(Clock(date(2026, 11, 30)))
-        for game in store.games.dropLast() { store.add(game, "\(game.name) #1") }
-        #expect(store.currentStreak == 0)
-        store.deleteGames(at: [store.games.count - 1])
-        #expect(store.currentStreak == 1)
+        store.opened()
+        var last: Toast?
+        for game in store.games { last = store.add(game, "\(game.name) #1 ✅") }
+        #expect(last?.message.hasSuffix("all done!") == true)
     }
 
     @Test func progressStartsEachDayFresh() {
@@ -114,7 +105,7 @@ struct ProgressTests {
         #expect(today.date == date(2026, 11, 30, 20))
         #expect(today.id == "reminder-2026-11-30")
         #expect(today.title == "2 games left today")
-        #expect(today.body == "Krillion and NYT Mini. Keep your 3-day streak going.")
+        #expect(today.body == "Krillion and NYT Mini.")
 
         let tomorrow = reminders[1]
         #expect(tomorrow.date == date(2026, 12, 1, 20))

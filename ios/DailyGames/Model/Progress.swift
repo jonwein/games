@@ -12,7 +12,7 @@ struct Progress: Codable, Equatable {
     var date: String
     /// Every game on the list, in order.
     var games: [Entry]
-    /// Days in a row with every game done, the last of them `streakDate`.
+    /// Days in a row the app was opened, the last of them `streakDate`.
     var streak: Int
     var streakDate: String?
 
@@ -21,7 +21,7 @@ struct Progress: Codable, Equatable {
     var allDone: Bool { !games.isEmpty && left.isEmpty }
 
     /// As it stands on `today`: a new day starts with nothing done, and a streak ends once a whole day goes by
-    /// without finishing.
+    /// without opening the app.
     func on(_ today: String) -> Progress {
         var p = self
         if date != today {

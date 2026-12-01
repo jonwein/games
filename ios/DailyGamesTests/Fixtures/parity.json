@@ -876,7 +876,7 @@
         "songless": "Songless #312\n🟥🟥🟩⬜⬜⬜\nhttps://lessgames.com/songless/312",
         "dailytens": "DailyTens #120 🔟 7/10\nhttps://dailytens.com"
       },
-      "message": "Perceptle #42 - A (87)\nperceptle.com\n\nDailyTens #120 🔟 7/10\ndailytens.com\n\nSongless #312\n🟥🟥🟩⬜⬜⬜\nlessgames.com/songless/312\n\nSpotle #800🎧\n\n⬜⬜⬜🟩\n\nspotle.io\n\nI solved the 11/27/2026 New York Times Mini Crossword in 0:42!\nwww.nytimes.com/badges/games/mini.html?d=2026-11-27&t=42&c=abc&smid=url-share"
+      "message": "Perceptle #42 - A (87)\n\nDailyTens #120 🔟 7/10\n\nSongless #312\n🟥🟥🟩⬜⬜⬜\n\nSpotle #800🎧\n\n⬜⬜⬜🟩\n\nI solved the 11/27/2026 New York Times Mini Crossword in 0:42!"
     },
     {
       "name": "search",
@@ -922,7 +922,7 @@
         "gsearch": "Bandle #500 🎸",
         "krillion": "Krillion #95 🦐 4/6\nkrillion.io"
       },
-      "message": "Krillion #95 🦐 4/6\nkrillion.io\n\nBandle #500 🎸"
+      "message": "Krillion #95 🦐 4/6\n\nBandle #500 🎸"
     },
     {
       "name": "added",
@@ -2987,7 +2987,7 @@
       },
       "stale": [],
       "lastOpened": null,
-      "text": "Perceptle #42 - A (87)\nperceptle.com\n\nSpotle #800🎧\n\n⬜⬜⬜🟩\n\nspotle.io",
+      "text": "Perceptle #42 - A (87)\n\nSpotle #800🎧\n\n⬜⬜⬜🟩",
       "outcome": {
         "kind": "toast",
         "message": "That's your combined message. Tap Share in the game first."

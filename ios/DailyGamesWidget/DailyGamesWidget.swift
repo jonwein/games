@@ -173,7 +173,7 @@ struct TodayView: View {
                 .font(.headline)
                 .widgetAccentable()
             Text(progress.allDone
-                ? (progress.streak > 1 ? "\(progress.streak) days in a row" : "Every game played")
+                ? (progress.streak > 1 ? "\(progress.streak)-day streak" : "Every game played")
                 : "Left: \(listOfNames(progress.left))")
                 .lineLimit(2)
         }

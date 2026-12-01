@@ -28,8 +28,7 @@ extension Progress {
             let left = today.left
             if left.isEmpty { return nil }
             let title = left.count == 1 ? "1 game left today" : "\(left.count) games left today"
-            let keepGoing = today.streak > 0 ? " Keep your \(today.streak)-day streak going." : ""
-            return Reminder(id: id, date: time, title: title, body: listOfNames(left) + "." + keepGoing)
+            return Reminder(id: id, date: time, title: title, body: listOfNames(left) + ".")
         }
     }
 }
