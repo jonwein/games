@@ -1,13 +1,14 @@
 # App Store listing
 
-What to enter in App Store Connect (appstoreconnect.apple.com → Apps → + → New App). Character limits are in
-brackets. The home screen name stays "Daily Games" whatever the store name ends up being.
+What to enter in App Store Connect (appstoreconnect.apple.com → Apps → Daily Games: Play and Share). Character
+limits are in brackets. The home screen name stays "Daily Games" whatever the store name is.
 
 ## New app
 
+Created Dec 2, 2026 (Apple ID 6842100387). "DailyGames" was already taken.
+
 - **Platform:** iOS
-- **Name** [30]: Daily Games
-  - If it's taken: Daily Games: Share Scores, or Daily Game Scores
+- **Name** [30]: Daily Games: Play and Share
 - **Primary language:** English (U.S.)
 - **Bundle ID:** com.jonwein.dailygames
 - **SKU:** dailygames
