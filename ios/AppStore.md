@@ -18,6 +18,7 @@ Created Dec 2, 2026 (Apple ID 6842100387). "DailyGames" was already taken.
 - **Subtitle** [30]: All your daily games, one text
 - **Category:** Utilities. Secondary: Entertainment.
 - **Content rights:** No, it doesn't contain, show, or access third-party content. (It opens game websites like a browser does.)
+  After Done in that dialog, click Save at the top of App Information, or the answer is lost.
 - **Age rating:** answer None or No to everything except **Unrestricted Web Access: Yes**. You can add any link as a game, so the app can open any website. Apple gives that its highest age rating. Saying No risks a rejection.
 - **Privacy Policy URL:** https://jonwein.com/games/privacy.html
 
@@ -27,7 +28,8 @@ Created Dec 2, 2026 (Apple ID 6842100387). "DailyGames" was already taken.
 
 ## Pricing
 
-- Free, all countries.
+- Free, in every country except China mainland. Apple won't take an app for review in China mainland without a
+  Security Assessment and an AI-content (AIGC) declaration, so it was removed from availability on Dec 3, 2026.
 
 ## Version 1.0
 
