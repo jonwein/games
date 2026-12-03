@@ -63,7 +63,9 @@ Leave out other games' names: Apple rejects keywords that are someone else's tra
 - **Marketing URL** (optional): https://jonwein.com/games/
 - **Copyright:** 2026 [your name]
 
-**Screenshots:** iPhone 6.9" display, 1320 × 2868, 3 to 10 of them. Apple scales these down for smaller iPhones.
+**Screenshots:** the required slot is "iPhone with Dynamic Island (medium display)", the 6.1" and 6.3" iPhones. Use
+1206 × 2622 (or 1179 × 2556), 3 to 10 of them: the version page → App Previews and Screenshots, or Media Manager.
+6.9" shots (1320 × 2868) are optional and don't fit that slot; `sips -z 2622 1206` resizes them.
 
 ## App Review
 
