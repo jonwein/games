@@ -22,10 +22,13 @@ struct GameBrowser: View {
 
     var body: some View {
         NavigationStack {
-            WebView(page: page)
+            WebView(webView: page.webView)
                 // The keyboard covers the page, as in Safari, rather than squeezing it. Games read a page
                 // that's wider than it's tall as landscape, and Songless then asks you to rotate the phone.
                 .ignoresSafeArea(edges: .bottom)
+                .sheet(item: $page.popup) { popup in
+                    PopupView(popup: popup)
+                }
                 .overlay(alignment: .top) {
                     if page.isLoading {
                         ProgressView(value: page.progress)
@@ -117,6 +120,26 @@ private struct SharedText: Identifiable {
     let text: String
 }
 
+/// A window the game opened over itself, like "Continue with Google". It closes itself once you're signed in.
+private struct PopupView: View {
+    let popup: GamePage.Popup
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            WebView(webView: popup.webView)
+                .ignoresSafeArea(edges: .bottom)
+                .navigationTitle(popup.host)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Cancel") { dismiss() }
+                    }
+                }
+        }
+    }
+}
+
 /// The web view and what the toolbar shows about it.
 @Observable
 final class GamePage {
@@ -126,7 +149,26 @@ final class GamePage {
         let text: String
     }
 
+    /// A window the game opened itself, like a sign-in window.
+    @Observable
+    final class Popup: Identifiable {
+        let webView: WKWebView
+        private(set) var host = ""
+        @ObservationIgnored private var observation: NSKeyValueObservation?
+
+        init(webView: WKWebView) {
+            self.webView = webView
+            observation = webView.observe(\.url, options: [.initial]) { [weak self] web, _ in
+                MainActor.assumeIsolated {
+                    if let host = web.url?.host() { self?.host = host }
+                }
+            }
+        }
+    }
+
     let startURL: URL?
+    /// Shown over the game while it's open.
+    var popup: Popup?
     private(set) var currentURL: URL?
     private(set) var isLoading = false
     private(set) var progress = 0.0
@@ -172,6 +214,7 @@ final class GamePage {
     /// browser's capture handler, which holds on to this page.
     func close() {
         onCapture = { _ in }
+        popup = nil
         guard started else { return }
         silence()
         webView.stopLoading()
@@ -265,31 +308,49 @@ private final class WebDelegate: NSObject, WKNavigationDelegate, WKUIDelegate, W
         decisionHandler(.cancel)
     }
 
+    // Loading and errors in a popup don't cover the game.
+    private func isGame(_ webView: WKWebView) -> Bool { page?.webView === webView }
+
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
-        page?.startedLoading()
+        if isGame(webView) { page?.startedLoading() }
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
-        page?.failed(error)
+        if isGame(webView) { page?.failed(error) }
     }
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
-        page?.failed(error)
+        if isGame(webView) { page?.failed(error) }
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         webView.reload()
     }
 
-    /// Links that open a new window open in this one instead.
+    /// A link that opens a new tab opens in this window instead. A window the page opens itself, like
+    /// "Continue with Google", opens over the game, so the two can talk and it can close itself once you're
+    /// signed in. Loaded in place of the game, it ends on a blank page and never signs you in.
     func webView(
         _ webView: WKWebView,
         createWebViewWith configuration: WKWebViewConfiguration,
         for action: WKNavigationAction,
         windowFeatures: WKWindowFeatures
     ) -> WKWebView? {
-        if action.targetFrame == nil { webView.load(action.request) }
-        return nil
+        guard let page, action.navigationType != .linkActivated, page.popup == nil else {
+            webView.load(action.request)
+            return nil
+        }
+        let popup = WKWebView(frame: .zero, configuration: configuration)
+        popup.navigationDelegate = self
+        popup.uiDelegate = self
+        popup.allowsBackForwardNavigationGestures = true
+        page.popup = GamePage.Popup(webView: popup)
+        return popup
+    }
+
+    /// The popup closed itself, like a sign-in window once you're signed in.
+    func webViewDidClose(_ webView: WKWebView) {
+        if page?.popup?.webView === webView { page?.popup = nil }
     }
 
     func webView(
@@ -324,9 +385,9 @@ private final class WebDelegate: NSObject, WKNavigationDelegate, WKUIDelegate, W
 }
 
 struct WebView: UIViewRepresentable {
-    let page: GamePage
+    let webView: WKWebView
 
-    func makeUIView(context: Context) -> WKWebView { page.webView }
+    func makeUIView(context: Context) -> WKWebView { webView }
     func updateUIView(_ webView: WKWebView, context: Context) {}
 }
 
