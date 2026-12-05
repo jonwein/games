@@ -11,7 +11,7 @@ settings:
   base:
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "2"
+    CURRENT_PROJECT_VERSION: "3"
     # Apple Developer Team ID. Change it (and the bundle IDs) to build under another team.
     DEVELOPMENT_TEAM: 9S7P8G455A
     CODE_SIGN_STYLE: Automatic
