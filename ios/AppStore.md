@@ -87,6 +87,11 @@ Leave out other games' names: Apple rejects keywords that are someone else's tra
 > Games that have their own app installed open in that app, as their links do from Safari.
 >
 > The app opens each game's public website like a browser and only reads the text a game shares or copies. It isn't affiliated with any of the games. No account is needed.
+>
+> Advertising: Daily Games has no ads and no ad code. Some game websites it opens show their own ads; those come from the websites, not the app.
+
+Apple's automated check flagged 1.0 for advertising on Dec 7, 2026, because some game websites show ads. Leave
+**Advertising** at No on the age rating and keep the line above in the notes.
 
 ## Uploading the build
 
