@@ -3,8 +3,7 @@ import UIKit
 import WebKit
 
 /// A game, open in the app. When the game shares or copies something that looks like a result, the browser
-/// closes and hands it over, so there's nothing to paste. The result is also put on the clipboard, ready to
-/// paste somewhere else.
+/// closes and hands it over, so there's nothing to copy and paste.
 struct GameBrowser: View {
     let game: Game
     let onResult: (String) -> Void
@@ -107,8 +106,6 @@ struct GameBrowser: View {
         guard !finished else { return }
         if Matching.looksLikeResult(capture.text) {
             finished = true
-            // A share skips the share sheet, so nothing else copies it.
-            UIPasteboard.general.string = JS.trim(capture.text)
             onResult(capture.text)
             close()
         } else if capture.kind == .share {
