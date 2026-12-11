@@ -76,7 +76,7 @@ struct ParityTests {
     }
 
     @Test func starterGamesMatch() {
-        #expect(fixture.defaults == Game.starters)
+        #expect(fixture.defaults.filter { !Game.websiteOnly.contains($0.id) } == Game.starters)
     }
 
     @Test func readsTextsTheSame() {

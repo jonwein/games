@@ -8,8 +8,15 @@ struct StoreTests {
     let perceptle = "Perceptle #42 - A (87)\nhttps://perceptle.com"
     let zip = "Zip #120 | 0:23 🏁\nWith no backtracks 🟢\nlnkd.in/zip."
 
-    private func freshStore(clock: @escaping () -> Date = Date.init) throws -> (Store, UserDefaults) {
+    /// The website's starter list: the app's plus Krillion and the NYT Mini, as on lists saved before build 4.
+    let websiteGames = Game.starters + [
+        Game(id: "krillion", name: "Krillion", url: "https://krillion.io"),
+        Game(id: "nytmini", name: "NYT Mini", url: "https://www.nytimes.com/crosswords/game/mini", alias: "Mini"),
+    ]
+
+    private func freshStore(games: [Game]? = nil, clock: @escaping () -> Date = Date.init) throws -> (Store, UserDefaults) {
         let defaults = try #require(UserDefaults(suiteName: "test-\(UUID().uuidString)"))
+        if let games { defaults.set(try JSONEncoder().encode(games), forKey: Store.gamesKey) }
         return (Store(defaults: defaults, clock: clock), defaults)
     }
 
@@ -27,8 +34,8 @@ struct StoreTests {
 
     @Test func addsAndUpdatesResults() throws {
         let (store, _) = try freshStore()
-        #expect(toast(store.handle(spotle))?.message == "Added Spotle · 5 to go")
-        #expect(toast(store.handle("Spotle #801🎧\n⬜🟩"))?.message == "Updated Spotle · 5 to go")
+        #expect(toast(store.handle(spotle))?.message == "Added Spotle · 3 to go")
+        #expect(toast(store.handle("Spotle #801🎧\n⬜🟩"))?.message == "Updated Spotle · 3 to go")
         #expect(store.doneCount == 1)
     }
 
@@ -62,7 +69,7 @@ struct StoreTests {
     }
 
     @Test func pickingAGameTeachesItTheResultsName() throws {
-        let (store, _) = try freshStore()
+        let (store, _) = try freshStore(games: websiteGames)
         // As after tapping Change on "Added Krill as a new game".
         guard case .addNew(_, let text, let guess) = store.decide("Krill #3 🦐 4/6") else { Issue.record("expected a new game"); return }
         let pick = Pick(text: text, guess: guess, suggested: [], newFirst: true)
@@ -77,7 +84,7 @@ struct StoreTests {
     }
 
     @Test func namingANewGameFromThePicker() throws {
-        let (store, _) = try freshStore()
+        let (store, _) = try freshStore(games: websiteGames)
         let pick = Pick(text: "Krill #3 🦐 4/6", guess: GameEntry(name: "Krill", url: Matching.searchURL(for: "Krill")), suggested: [], newFirst: true)
         #expect(store.addNamed("   ", for: pick) == nil)
 
@@ -93,7 +100,7 @@ struct StoreTests {
     }
 
     @Test func editingAGame() throws {
-        let (store, _) = try freshStore()
+        let (store, _) = try freshStore(games: websiteGames)
         #expect(store.updateGame("krillion", name: "  ", link: "") == EditError(field: .name, message: "Give it a name."))
         #expect(store.updateGame("krillion", name: "spotle", link: "") == EditError(field: .name, message: "spotle is already on your list."))
         #expect(store.updateGame("krillion", name: "Krill", link: "not a link") == EditError(field: .link, message: "That link doesn't look right."))
@@ -166,7 +173,7 @@ struct StoreTests {
     }
 
     @Test func offersTheNextGame() throws {
-        let (store, _) = try freshStore()
+        let (store, _) = try freshStore(games: websiteGames)
         #expect(store.add(store.games[0], "Perceptle #1").next?.name == "Daily Tens")
         #expect(store.add(store.games[2], "Songless #1").next?.name == "Daily Tens")
         for game in store.games.dropLast() { store.add(game, "\(game.name) #1") }

@@ -13,14 +13,17 @@ struct Game: Codable, Identifiable, Hashable {
     var names: [String] { alias.map { [name, $0] } ?? [name] }
 
     /// New lists start with these. Everyone can add, remove, and reorder their own list from Edit.
+    /// The website also starts with Krillion and the NYT Mini. The app leaves them out because App Review
+    /// rejected 1.0 over the sign-in and cookie prompts on those sites.
     static let starters: [Game] = [
         Game(id: "perceptle", name: "Perceptle", url: "https://perceptle.com"),
         Game(id: "dailytens", name: "Daily Tens", url: "https://dailytens.com"),
         Game(id: "songless", name: "Songless", url: "https://lessgames.com/songless"),
         Game(id: "spotle", name: "Spotle", url: "https://spotle.io"),
-        Game(id: "krillion", name: "Krillion", url: "https://krillion.io"),
-        Game(id: "nytmini", name: "NYT Mini", url: "https://www.nytimes.com/crosswords/game/mini", alias: "Mini"),
     ]
+
+    /// Starter games on the website that the app leaves out.
+    static let websiteOnly: Set<String> = ["krillion", "nytmini"]
 }
 
 /// A game that isn't on the list yet: a guess made from a result, or one about to be added.
