@@ -89,9 +89,16 @@ Leave out other games' names: Apple rejects keywords that are someone else's tra
 > The app opens each game's public website like a browser and only reads the text a game shares or copies. It isn't affiliated with any of the games. No account is needed.
 >
 > Advertising: Daily Games has no ads and no ad code. Some game websites it opens show their own ads; those come from the websites, not the app.
+>
+> No accounts: Daily Games has no sign-in, so there's no demo account to give. The starter games (Perceptle, Daily Tens, Songless and Spotle) can all be played without signing in.
 
 Apple's automated check flagged 1.0 for advertising on Dec 7, 2026, because some game websites show ads. Leave
 **Advertising** at No on the age rating and keep the line above in the notes.
+
+On Dec 11, 2026 App Review rejected 1.0 (build 2) again: 5.1.2(i) for cookie prompts on game websites, 4.3(a) spam
+(too like other apps), and 2.1(a) for parts it couldn't reach without an account. Build 4 dropped Krillion and the
+NYT Mini from the app's starter games, and the reply explained that the app has no website, accounts, or tracking
+and was written from scratch. Keep starter games to ones that need no sign-in and show no cookie prompts.
 
 ## Uploading the build
 
