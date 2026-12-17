@@ -73,6 +73,9 @@
     font: inherit;
     font-weight: 600;
   }
+  .link-btn:disabled { opacity: .35; }
+  .header-actions { flex: none; display: flex; }
+  .editing #shuffle { display: none; }
 
   .games { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .game {
@@ -332,7 +335,10 @@
       <h1>Daily Games</h1>
       <div class="date" id="date"></div>
     </div>
-    <button class="link-btn" id="edit" type="button">Edit</button>
+    <div class="header-actions">
+      <button class="link-btn" id="shuffle" type="button">Shuffle</button>
+      <button class="link-btn" id="edit" type="button">Edit</button>
+    </div>
   </header>
 
   <ul class="games" id="games"></ul>
@@ -672,10 +678,26 @@
     render();
   }
 
+  // Mixes up the order, always into one that's different from before.
+  function shuffle() {
+    if (games.length < 2) return;
+    const order = () => games.map((g) => g.id).join("\n");
+    const before = order();
+    do {
+      for (let i = games.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [games[i], games[j]] = [games[j], games[i]];
+      }
+    } while (order() === before);
+    saveGames();
+    render();
+  }
+
   function render() {
     $("#date").textContent = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
     document.body.classList.toggle("editing", editing);
     $("#edit").textContent = editing ? "Done" : "Edit";
+    $("#shuffle").disabled = games.length < 2;
 
     const list = $("#games");
     list.textContent = "";
@@ -713,6 +735,7 @@
     editing = !editing;
     render();
   });
+  $("#shuffle").addEventListener("click", shuffle);
 
   function normalizeUrl(raw) {
     let s = raw.trim();

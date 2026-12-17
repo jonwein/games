@@ -144,6 +144,22 @@ struct StoreTests {
         #expect(store.games.map(\.id).prefix(3) == ["dailytens", "songless", "perceptle"])
     }
 
+    @Test func shuffling() throws {
+        let (store, defaults) = try freshStore()
+        for _ in 0..<20 {
+            let before = store.games
+            store.shuffleGames()
+            #expect(store.games != before)
+            #expect(Set(store.games.map(\.id)) == Set(before.map(\.id)))
+        }
+        #expect(Store(defaults: defaults).games == store.games)
+
+        // One game has nowhere to go.
+        let (single, _) = try freshStore(games: [Game.starters[0]])
+        single.shuffleGames()
+        #expect(single.games == [Game.starters[0]])
+    }
+
     @Test func aNewDayStartsFresh() throws {
         final class Clock { var now = Date() }
         let clock = Clock()

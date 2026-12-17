@@ -308,6 +308,14 @@ final class Store {
         saveGames()
     }
 
+    /// Mixes up the order, always into one that's different from before.
+    func shuffleGames() {
+        guard games.count > 1 else { return }
+        let before = games.map(\.id)
+        repeat { games.shuffle() } while games.map(\.id) == before
+        saveGames()
+    }
+
     func deleteGames(at offsets: IndexSet) {
         games.remove(atOffsets: offsets)
         saveGames()

@@ -54,6 +54,14 @@ struct ContentView: View {
             .environment(\.editMode, $editMode)
             .navigationTitle("Daily Games")
             .toolbar {
+                if !isEditing {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { withAnimation { store.shuffleGames() } } label: {
+                            Label("Shuffle", systemImage: "shuffle")
+                        }
+                        .disabled(store.games.count < 2)
+                    }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(isEditing ? "Done" : "Edit") {
                         withAnimation { editMode = isEditing ? .inactive : .active }
