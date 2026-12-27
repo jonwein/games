@@ -598,6 +598,24 @@
   let state = load();
   let games = loadGames();
   let editing = false;
+
+  // Another tab may have changed the list or the results since this page loaded. Take what's saved, or the
+  // next change made here would save this page's old copy over it. With nothing saved, keep what's here.
+  // Games already here are updated in place, so a dialog open on one still changes the right game.
+  function refresh() {
+    try {
+      if (localStorage.getItem(KEY)) state = load();
+      if (localStorage.getItem(GAMES_KEY)) {
+        games = loadGames().map((saved) => {
+          const g = games.find((o) => o.id === saved.id);
+          if (!g) return saved;
+          delete g.alias;
+          return Object.assign(g, saved);
+        });
+      }
+    } catch {}
+  }
+
   // Games open in this tab, so coming Back can reload the page. Remember which one was opened for this tab.
   let lastOpened = null;
   try { lastOpened = sessionStorage.getItem(OPENED_KEY); } catch {}
@@ -1006,9 +1024,10 @@
     }
   });
 
-  // Coming back from a game: reset if the day changed, and nudge the Paste button.
+  // Coming back from a game: pick up changes from other tabs, reset if the day changed, and nudge the Paste button.
   function onReturn() {
     if (document.visibilityState !== "visible") return;
+    refresh();
     checkDay();
     render();
     if (lastOpened && !state.results[lastOpened]) {
@@ -1020,6 +1039,7 @@
   }
   document.addEventListener("visibilitychange", onReturn);
   window.addEventListener("pageshow", onReturn);
+  window.addEventListener("storage", () => { refresh(); render(); });
 
   render();
 </script>
