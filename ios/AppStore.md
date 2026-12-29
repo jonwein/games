@@ -20,7 +20,7 @@ Created Dec 2, 2026 (Apple ID 6842100387). "DailyGames" was already taken.
 - **Content rights:** No, it doesn't contain, show, or access third-party content. (It opens game websites like a browser does.)
   After Done in that dialog, click Save at the top of App Information, or the answer is lost.
 - **Age rating:** answer None or No to everything except **Unrestricted Web Access: Yes**. You can add any link as a game, so the app can open any website. Apple gives that its highest age rating. Saying No risks a rejection.
-- **Privacy Policy URL:** https://jonwein.com/DailyGames/privacy.html
+- **Privacy Policy URL:** https://jonwein.com/games/privacy.html
 
 ## App privacy
 
@@ -61,8 +61,8 @@ Created Dec 2, 2026 (Apple ID 6842100387). "DailyGames" was already taken.
 
 Leave out other games' names: Apple rejects keywords that are someone else's trademark.
 
-- **Support URL:** https://github.com/jonwein/DailyGames/issues
-- **Marketing URL** (optional): https://jonwein.com/DailyGames/
+- **Support URL:** https://github.com/jonwein/games/issues
+- **Marketing URL** (optional): https://jonwein.com/games/
 - **Copyright:** 2026 [your name]
 
 **Screenshots:** the required slot is "iPhone with Dynamic Island (medium display)", the 6.1" and 6.3" iPhones. Use
